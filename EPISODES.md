@@ -1,0 +1,46 @@
+# Episodes
+
+## Episode 1
+
+- [ ] Setup SDD Agents
+- [ ] Verify Access to Skills
+- [ ] Setup Tools
+  - [ ] [Specht](https://github.com/RLittlesII/specht)
+  - [ ] [Graphify](https://github.com/Graphify-Labs/graphify)
+  - [ ] [Caveman](https://github.com/juliusbrussee/caveman)
+- [ ] Start Grooming
+- [ ] Define Work Streams (/next)
+- [ ] Define Architectural Approach
+  - [ ] Bloc
+  - [ ] Cqrsz
+  - [ ] Dartz
+  - [ ] Functional
+  - [ ] Injectable
+  - [ ] BDD
+- [ ] Build
+  - [ ] Exclude
+    - markdown
+    - json
+    - etc.
+
+## Episode 2
+
+- [ ] Design
+  - [ ] Components
+  - [ ] Widgets
+  - [ ] Styles
+  - [ ] Themes
+- [ ] Implement
+  - [ ] Components
+  - [ ] Widgets
+  - [ ] Styles
+  - [ ] Themes
+- [ ] Test
+  - [ ] Components
+  - [ ] Widgets
+  - [ ] Styles
+  - [ ] Themes
+
+## Episode 3
+
+- TBD
