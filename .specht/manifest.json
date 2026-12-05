@@ -90,11 +90,11 @@
     "claim": {
       "form": "{prefix}-{id}",
       "plain": "B-{id}",
-      "id": "[A-Z]{6}",
+      "id": "[A-Z0-9]{6}",
       "mint": {
         "strategy": "nanoid",
         "nanoid": {
-          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
           "size": 6
         }
       }
@@ -105,33 +105,33 @@
     },
     "openQuestion": {
       "plain": "QUESTION-{id}",
-      "id": "[A-Z]{6}",
+      "id": "[A-Z0-9]{6}",
       "mint": {
         "strategy": "nanoid",
         "nanoid": {
-          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
           "size": 6
         }
       }
     },
     "scenario": {
       "plain": "SCENARIO-{id}",
-      "id": "[A-Z]{6}",
+      "id": "[A-Z0-9]{6}",
       "mint": {
         "strategy": "nanoid",
         "nanoid": {
-          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
           "size": 6
         }
       }
     },
     "decision": {
       "plain": "{id}",
-      "id": "[A-Z]{6}",
+      "id": "[A-Z0-9]{6}",
       "mint": {
         "strategy": "nanoid",
         "nanoid": {
-          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
           "size": 6
         }
       }
