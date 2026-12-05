@@ -28,6 +28,14 @@ Work item types and numbers are not defined yet. Until they are, use `doc:` with
 doc: describe app purpose in README
 ```
 
+### Prompts
+
+Work driven by a prompt file in `prompts/` (`*.prompt.md`) commits that file with the work.
+
+- Stage the prompt file in the same commit as the change it produced. Work spanning several commits: include it in the first.
+- A pasted prompt counts when its text matches an uncommitted file in `prompts/`: check `git status prompts/` before committing.
+- Commit the prompt as written. Do not edit or "fix" it after the fact.
+
 ## Attribution
 
 No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated with" lines, no tool credits in commits,
