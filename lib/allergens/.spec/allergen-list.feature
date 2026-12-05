@@ -3,7 +3,7 @@ Feature: Allergen list
   I want every source's allergen names translated to one list I recognise
   So that the dog's watch list and the day's readings can be compared without me
 
-  Rule: The list and its mappings answer the same way for any list
+  Rule: Lookups and name resolution follow the list and its mappings
 
     Background:
       Given the allergen list holds the group "Tree pollen" with the species "Birch" and "Oak"
@@ -100,10 +100,10 @@ Feature: Allergen list
       Then no display name appears twice
 
     @ALG-ME01GP
-    Scenario: No source name maps to two allergens
+    Scenario: No source's mapping lists one name against two allergens
       Given the mappings that ship with the app
-      When each source's names are resolved
-      Then no source name resolves to more than one allergen
+      When each source's mapping is read entry by entry
+      Then no source name appears against more than one allergen
 
     @ALG-RYIQQ4
     Scenario: Every recorded name of a source Dandy uses is mapped

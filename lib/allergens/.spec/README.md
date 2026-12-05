@@ -64,7 +64,7 @@ Terms are the glossary's, `.spec/glossary.md`.
 | ALG-DQFGPE | Given a source and a name no mapping for that source covers, this Feature resolves the name to none.                                           | epic `0003` § Constraints; C-2 | Active |
 | ALG-050MZB | Given a source name that resolves to none, the result carries the source name.                                                                 | epic `0002` § Constraints      | Active |
 | ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none.                          | C-2                            | Active |
-| ALG-ME01GP | Given the shipped mappings, each source name in one source's mapping resolves to at most one allergen.                                         | epic `0003` candidate C        | Active |
+| ALG-ME01GP | Given the shipped mappings, no source's mapping lists one source name against two allergens.                                                   | epic `0003` candidate C        | Active |
 | ALG-RYIQQ4 | Given a source `0002-F1` uses and the allergen names that source published as recorded for the app's release, the shipped list maps every one. | epic `0003` R5; OQ-1           | Active |
 
 ## 4. Constraints
@@ -125,7 +125,7 @@ Pending: owned by `test-writer`, written after agreement.
 | ALG-DQFGPE | An unmapped source name resolves to none                    | Missing | Missing |
 | ALG-050MZB | An unresolved source name is carried in the result          | Missing | Missing |
 | ALG-UXTXGQ | A name mapped for one source does not resolve for another   | Missing | Missing |
-| ALG-ME01GP | No source name maps to two allergens                        | Missing | Missing |
+| ALG-ME01GP | No source's mapping lists one name against two allergens    | Missing | Missing |
 | ALG-RYIQQ4 | Every recorded name of a source Dandy uses is mapped        | Missing | Missing |
 
 ## 10. Lessons / Spec Deltas
@@ -136,6 +136,7 @@ Pending: owned by `test-writer`, written after agreement.
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | Agreement review, 2026-12-05                 | Split one-name, unique-name and kind; split resolve-to-none and carried name; added the shipped-mapping claim; exact match in C-2; cross-Feature calls moved to the epics | ALG-NGAPCE, ALG-Q1C6SK, ALG-LQN3GJ, ALG-DQFGPE, ALG-050MZB, ALG-RYIQQ4, C-2 |
 | Agreement re-review of `cd0e708`, 2026-12-05 | Tied the shipped-mapping claim to the names recorded for a release; added at most one allergen per source name                                                            | ALG-RYIQQ4, ALG-ME01GP                                                      |
+| Delta re-review of `ea985f3`, 2026-12-05     | ALG-ME01GP checks the shipped mapping data, not resolution, so a duplicate entry cannot hide behind the first match                                                       | ALG-ME01GP                                                                  |
 
 ## 11. Open Questions
 
@@ -150,19 +151,20 @@ Pending: owned by `test-writer`, written after agreement.
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-| Section    | Status | Reviewer      | Note                                                                               |
-| ---------- | ------ | ------------- | ---------------------------------------------------------------------------------- |
-| 1, 2, 4, 5 | 🟢      | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                |
-| 3          | 🟡      | spec-reviewer | Changed after `cd0e708` (ALG-RYIQQ4 reworded, ALG-ME01GP added); re-review pending |
-| Scenarios  | 🟡      | spec-reviewer | Changed after `cd0e708` (rules split, white-space example); re-review pending      |
+| Section    | Status | Reviewer      | Note                                                                                              |
+| ---------- | ------ | ------------- | ------------------------------------------------------------------------------------------------- |
+| 1, 2, 4, 5 | 🟢      | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                               |
+| 3          | 🟡      | spec-reviewer | Approved at `ea985f3`; ALG-ME01GP reworded since; re-review pending                               |
+| Scenarios  | 🟡      | spec-reviewer | Approved at `ea985f3`; ALG-ME01GP scenario and first rule title reworded since; re-review pending |
 
 ### History
 
-| Section            | Status | Reviewer      | Note                                                                                                       |
-| ------------------ | ------ | ------------- | ---------------------------------------------------------------------------------------------------------- |
-| 1-5, scenarios     | 🟢      | spec-reviewer | Agreement re-review of `cd0e708`, 2026-12-05: approved, eight minors to fix or record                      |
-| 1, 2               | 🟢      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: approved with minors                    |
-| 3, 4, 5, scenarios | 🔴      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: changes requested (1 blocking, 5 major) |
+| Section            | Status | Reviewer      | Note                                                                                                               |
+| ------------------ | ------ | ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 3, scenarios       | 🟢      | spec-reviewer | Delta re-review of `ea985f3`, 2026-12-05: approved; one minor (ALG-ME01GP checks resolution, not the mapping data) |
+| 1-5, scenarios     | 🟢      | spec-reviewer | Agreement re-review of `cd0e708`, 2026-12-05: approved, eight minors to fix or record                              |
+| 1, 2               | 🟢      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: approved with minors                            |
+| 3, 4, 5, scenarios | 🔴      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: changes requested (1 blocking, 5 major)         |
 
 ## Tasks
 
