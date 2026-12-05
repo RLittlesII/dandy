@@ -76,7 +76,30 @@ Until then, an agent that needs one asks the human rather than inventing it.
 
 ## Next work
 
-- **Not established** until the tracker is configured.
+- Queue: Specht work items in `**/.issue/` (see Delivery); specifications at the default layout.
+- Dandy adds three rules to [`next`](../next/SKILL.md), pending upstream adoption in
+  `rlittlesii/agents`. Everything else in `next` holds unchanged.
+
+1. **Start now first.** Open the report with a definitive *Start now* list: one row per
+   open lane with its head item, Feature, stage, and any finish blocker (rule 2). Then
+   the Feature comparison and completion paths. Amends `next` B-001 ordering in Dandy only.
+   An empty list is stated, with the reason each lane is closed.
+2. **Blocked to start vs blocked to finish.** Keep the two apart for every candidate.
+   - *Blocked to start*: the head's own stage gate fails (missing approval, a blocking
+     question, an undelivered implementation prerequisite, an occupied lane or Feature).
+     Not offered; name the gate.
+   - *Blocked to finish*: the head can start now but cannot reach delivered until named
+     work lands (design proceeding while implementation prerequisites are open, a
+     dependency in review, a pending spec-prep head from rule 3). Offered, with the
+     finish blocker and its owner named.
+   A finish blocker never withholds a start.
+3. **Spec clash: reconcile first.** Two candidate heads that would edit the same
+   specification file (`.spec/README.md`, a `*.feature`, a decision record) share an edit.
+   Default: recommend one *spec-prep* head that makes both lanes' specification edits in
+   one change; both lanes open once it is delivered. Defer instead (queue the lower-ranked
+   lane behind the other) when the prep needs an unresolved decision or open question, or
+   when one lane's specification change depends on the other's outcome. State the evidence
+   and uncertainty for each clash. Filing the spec-prep item is grooming, not part of `next`.
 
 ## Benchmarking
 
