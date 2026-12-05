@@ -100,6 +100,7 @@ settings for its own behaviour; there is no settings Feature.
 | After a failed fetch, retrying continues until the next morning time; the late update is sent when conditions arrive, never in quiet hours | Owner, 2026-12-05 (OQ-9) | Giving up on the day's update before the next morning; a late update sent in quiet hours |
 | Quiet hours run from a start the user sets to the morning time; a threshold crossing inside them is covered by the morning update, not notified | Owner, 2026-12-05 (OQ-10) | A separate quiet-hours end time; a held notification sent when quiet hours end |
 | A reading hovering at a threshold does not notify repeatedly; the mechanism is chosen in design and recorded in a decision | Owner, 2026-12-05 (OQ-11) | A notification for every bounce across a threshold; a mechanism chosen without a decision record |
+| The morning update names every subject with a match; its wording and how it stays readable with many subjects are decided in design | Owner, 2026-12-05 (`0003` OQ-1) | Dropping a subject with a match from the update; wording fixed before design |
 | An intraday notification is sent only for a threshold crossing, never in quiet hours, and the user can turn intraday notifications off without losing the morning update | Owner, 2026-12-05 (OQ-5) | A notification for every change; intraday notifications that cannot be silenced; a quiet-hours change notified overnight |
 | The household comes first; a public release must stay possible | Owner, 2026-12-05 | Accounts, multi-tenancy or store work in this epic; a choice that rules out a store release |
 
@@ -109,6 +110,7 @@ settings for its own behaviour; there is no settings Feature.
 | ---------------------------------------------------- | ------------- |
 | Who is sensitive to what (profiles)                  | Epic `0003`   |
 | Which conditions match a profile                     | Epic `0003`   |
+| Dandy's allergen names and their mapping to each source | `0003-F3`; `0002-F1` reads it |
 | Showing matches first in the morning update: wording and order | This epic, candidate B, reading epic `0003`'s match result (OQ-6) |
 
 ## Open questions

@@ -26,7 +26,7 @@ profiles and the match.
 The need was decided by the repository owner on 2026-12-05, in discovery
 driven by `prompts/grooming-initial.prompt.md`. This file is the record of that
 decision. Nothing here is designed and no Feature specification exists. The
-candidate cut below is unconfirmed.
+cut is confirmed (OQ-4), and each Feature's id is reserved in "Features".
 
 ## Business Value
 
@@ -58,22 +58,27 @@ reading affects which subject.
 | R2 | A subject records a breathing rating on a three-step scale from good to bad                       | Must |
 | R3 | The day's conditions are cross-referenced against every subject, naming each match and its subject | Must |
 | R4 | A subject's list can be changed, and the next cross-reference uses the change                    | Must |
+| R5 | Dandy keeps one allergen list, of species and groups, mapped to the names each source uses        | Must |
 
 ## Features
 
-**A candidate cut, awaiting the owner's confirmation.** No Feature here has an
-id or a specification.
+The cut was confirmed by the owner on 2026-12-05 (OQ-4), with Dandy's allergen
+list (OQ-3) as a Feature of its own. Each Feature id is reserved; it joins
+`children` when its specification is written.
 
-| Candidate | Name             | Invariant it would carry                                                     | Serves     |
-| --------- | ---------------- | ---------------------------------------------------------------------------- | ---------- |
-| A         | Subject profiles | A subject's sensitivities are named in the same terms the conditions use      | R1, R2, R4 |
-| B         | Cross-reference  | A match is a function of one profile and one set of conditions, nothing else | R3         |
+| Candidate | Feature id          | Name             | Invariant it carries                                                          | Serves     |
+| --------- | ------------------- | ---------------- | ----------------------------------------------------------------------------- | ---------- |
+| A         | `0003-F1`, reserved | Subject profiles | A watch list holds only allergens from Dandy's allergen list                  | R1, R2, R4 |
+| B         | `0003-F2`, reserved | Cross-reference  | A match is a function of one profile and one set of conditions, nothing else  | R3         |
+| C         | `0003-F3`, reserved | Allergen list    | Each allergen on the list resolves to the name every source uses for it, or to none | R5   |
 
 ## Constraints
 
 | Constraint                                                     | Source            | What it rules out                                           |
 | -------------------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
 | Subjects are pets and people                                   | Owner, 2026-12-05 | A model that assumes one dog                                |
+| The first release holds one subject; the model admits any number | Owner, 2026-12-05 (OQ-1) | A model that assumes one subject; a fixed cap on subjects |
+| An allergen on a watch list is picked from Dandy's own allergen list, which maps to every source's names | Owner, 2026-12-05 (OQ-3) | Free-text allergens; a watch list in one source's names; a match that depends on which source reported |
 | No protected health information: a profile holds only preferences (allergens to watch, a breathing rating), kept on the device | Owner, 2026-12-05 (`0002` OQ-3) | Diagnoses, conditions, medications, medical or vet records; a profile stored off the device |
 | The household comes first; a public release must stay possible | Owner, 2026-12-05 | Accounts or multi-tenancy in this epic; a choice that rules out a store release |
 | The conditions come from epic `0002`                           | Owner, 2026-12-05 | A second retrieval of conditions owned here                 |
@@ -83,14 +88,15 @@ id or a specification.
 | Concern                                                | Owner        |
 | ------------------------------------------------------ | ------------ |
 | Retrieving, notifying and listing conditions           | Epic `0002`  |
+| Naming an allergen and mapping it to each source        | This epic, `0003-F3`; `0002-F1` reads it |
 | Showing matches first in the morning update            | Epic `0002`, which reads this epic's match result (`0002` OQ-6) |
 
 ## Open questions
 
 | ID   | Question                                                                                          | Blocks | Resolution |
 | ---- | ------------------------------------------------------------------------------------------------- | ------ | ---------- |
-| OQ-1 | How many subjects in the first release?                                                            | A      | Open       |
+| OQ-1 | How many subjects in the first release?                                                            | A      | Resolved 2026-12-05 by the owner: the first release holds one subject; the model sets no limit, so more follow without a change to it |
 | OQ-2 | Do profiles stay on one device, or sync between household phones?                                  | A      | Resolved 2026-12-05 by the owner: kept on the device, under the no-health-information constraint |
-| OQ-3 | Is an allergen chosen from the sources' vocabulary, or typed freely? Sources name allergens differently | A, B | Open     |
-| OQ-5 | Per-subject thresholds: a subject sets its own level for "high" per allergen. Deferred by the owner 2026-12-05 (`0002` OQ-2): which release takes it? | — | Open |
-| OQ-4 | Is the candidate cut A and B confirmed?                                                             | All    | Open       |
+| OQ-3 | Is an allergen chosen from the sources' vocabulary, or typed freely? Sources name allergens differently | A, B | Resolved 2026-12-05 by the owner: picked from Dandy's own allergen list, mapped to every source's names. The list holds species and groups, a group matching any species in it; the granularity is provisional and is re-evaluated in design |
+| OQ-5 | Per-subject thresholds: a subject sets its own level for "high" per allergen. Deferred by the owner 2026-12-05 (`0002` OQ-2): which release takes it? | — | Open. Deferred 2026-12-05 by the owner to future grooming or design: no software or release exists yet to schedule it against |
+| OQ-4 | Is the candidate cut A and B confirmed?                                                             | All    | Resolved 2026-12-05 by the owner: confirmed, with the allergen list as candidate C; ids `0003-F1` to `0003-F3` reserved |
