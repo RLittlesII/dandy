@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "specht": {
+      "command": "dotnet",
+      "args": ["specht-mcp", "--root", "."]
+    }
+  }
+}

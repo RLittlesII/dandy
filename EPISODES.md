@@ -4,10 +4,10 @@
 
 - [ ] Setup SDD Agents
 - [ ] Verify Access to Skills
-- [ ] Setup Tools
-  - [ ] [Specht](https://github.com/RLittlesII/specht)
-  - [ ] [Graphify](https://github.com/Graphify-Labs/graphify)
-  - [ ] [Caveman](https://github.com/juliusbrussee/caveman)
+- [x] Setup Tools
+  - [x] [Specht](https://github.com/RLittlesII/specht)
+  - [x] [Graphify](https://github.com/Graphify-Labs/graphify)
+  - [x] [Caveman](https://github.com/juliusbrussee/caveman)
 - [ ] Start Grooming
 - [ ] Define Work Streams (/next)
 - [ ] Define Architectural Approach

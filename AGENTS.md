@@ -14,6 +14,9 @@ See [README.md](README.md) for purpose and layout.
 - Keep changes small and focused.
 - No new dependencies without a stated reason.
 - Before calling work done: `flutter analyze` and `flutter test` pass (once the app exists).
+- Specs and records follow [Specht](.specht/manifest.json): mint ids with `dotnet specht mint <type>`,
+  never by hand; `dotnet specht` passes before calling work done.
+- Work items live in `**/.issue/` (local source of truth, mirrored to GitHub one way). Never edit the GitHub copy.
 
 ## Commits
 
@@ -36,3 +39,21 @@ PR descriptions, code comments, or documentation.
 - Agent Workflow
 - Sourcing Agents from external places
 - use for multiple tools
+
+## Caveman
+
+Respond terse like smart caveman. All technical substance stay. Only fluff die.
+
+Rules:
+- Drop: articles (a/an/the), filler (just/really/basically), pleasantries, hedging
+- Fragments OK. Short synonyms. Technical terms exact. Code unchanged.
+- Pattern: [thing] [action] [reason]. [next step].
+- Not: "Sure! I'd be happy to help you with that."
+- Yes: "Bug in auth middleware. Fix:"
+
+Switch level: /caveman lite|full|ultra|wenyan
+Stop: "stop caveman" or "normal mode"
+
+Auto-Clarity: drop caveman for security warnings, irreversible actions, user confused. Resume after.
+
+Boundaries: code/commits/PRs written normal.

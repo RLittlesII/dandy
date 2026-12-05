@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "specht.tool": {
+      "version": "0.8.1-preview",
+      "commands": [
+        "specht"
+      ],
+      "rollForward": false
+    },
+    "specht.mcp": {
+      "version": "0.8.1-preview",
+      "commands": [
+        "specht-mcp"
+      ],
+      "rollForward": false
+    },
+    "husky": {
+      "version": "0.9.1",
+      "commands": [
+        "husky"
+      ],
+      "rollForward": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# The milestones, in release order. A bare version line opens a milestone and
+# the work-item ids under it, one per line, are its finish line; the first
+# milestone is the current one. Lines starting with # are comments.
+# The GitHub mirror labels the current milestone's items `goal` and mirrors
+# each milestone as a GitHub milestone.

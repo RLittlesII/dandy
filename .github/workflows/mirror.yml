@@ -1,0 +1,41 @@
+name: Work-item mirror
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/.issue/**", "epics/**/epic.md", ".github/workflows/mirror.yml"]
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Post every missing delivery comment
+        type: boolean
+        default: false
+      dry-run:
+        description: Print planned writes without applying them
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: work-item-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # specht v0.8.1-preview
+      - uses: RLittlesII/specht/.github/actions/mirror@05be09b3c217150cb5dd4b5b8c3a18889f060b87
+        with:
+          token: ${{ github.token }}
+          before: ${{ github.event.before }}
+          after: ${{ github.event.after }}
+          backfill: ${{ inputs.backfill || false }}
+          dry-run: ${{ inputs.dry-run || false }}

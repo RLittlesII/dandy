@@ -1,0 +1,17 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "graphify-post-commit",
+      "group": "post-commit",
+      "command": "sh",
+      "args": [".husky/scripts/graphify-rebuild.sh", "post-commit"]
+    },
+    {
+      "name": "graphify-post-checkout",
+      "group": "post-checkout",
+      "command": "sh",
+      "args": [".husky/scripts/graphify-rebuild.sh", "post-checkout", "${args}"]
+    }
+  ]
+}
