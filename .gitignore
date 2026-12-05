@@ -151,3 +151,5 @@ Temporary Items
 ### graphify ###
 # Local knowledge graph, rebuilt by hooks; never committed.
 graphify-out/
+
+.idea/
