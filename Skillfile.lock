@@ -1,0 +1,110 @@
+{
+  "github/agent/adversary": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/adversary.md"
+  },
+  "github/agent/architect": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/architect.md"
+  },
+  "github/agent/auditor": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/auditor.md"
+  },
+  "github/agent/benchmarker": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/benchmarker.md"
+  },
+  "github/agent/bug-finder": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/bug-finder.md"
+  },
+  "github/agent/build": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/build.md"
+  },
+  "github/agent/database": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/database.md"
+  },
+  "github/agent/document-writer": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/document-writer.md"
+  },
+  "github/agent/domain": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/domain.md"
+  },
+  "github/agent/implementer": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/implementer.md"
+  },
+  "github/agent/observability": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/observability.md"
+  },
+  "github/agent/organizer": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/organizer.md"
+  },
+  "github/agent/release": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/release.md"
+  },
+  "github/agent/spec-author": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/spec-author.md"
+  },
+  "github/agent/spec-reviewer": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/spec-reviewer.md"
+  },
+  "github/agent/test-writer": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/test-writer.md"
+  },
+  "github/agent/tester": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/tester.md"
+  },
+  "github/agent/ui": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/ui.md"
+  },
+  "github/agent/ux": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://raw.githubusercontent.com/rlittlesii/agents/56421a4c3458cf9afd23a2612c6669818cb05ea5/.claude/agents/ux.md"
+  },
+  "github/skill/clarify-requirements": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/clarify-requirements?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/coding-conventions": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/coding-conventions?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/deliver-change": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/deliver-change?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/next": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/next?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/sdd-conventions": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/sdd-conventions?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/spec-and-traceability": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/spec-and-traceability?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/technology-decisions": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/technology-decisions?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  },
+  "github/skill/test-from-scenarios": {
+    "sha": "56421a4c3458cf9afd23a2612c6669818cb05ea5",
+    "raw_url": "https://api.github.com/repos/rlittlesii/agents/contents/skills/test-from-scenarios?ref=56421a4c3458cf9afd23a2612c6669818cb05ea5"
+  }
+}

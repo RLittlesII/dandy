@@ -1,0 +1,40 @@
+# AI tooling for Claude Code and Codex. Run `skillfile install` after cloning.
+# Codex reads repo skills from .agents/skills, so it gets an install-path.
+# Source: https://github.com/RLittlesII/agents (tracks main; Skillfile.lock pins the SHA)
+
+install  claude-code  local
+install-path  codex  skill  .agents/skills
+
+# Method skills
+github  skill  rlittlesii/agents  skills/clarify-requirements
+github  skill  rlittlesii/agents  skills/coding-conventions
+github  skill  rlittlesii/agents  skills/deliver-change
+github  skill  rlittlesii/agents  skills/next
+github  skill  rlittlesii/agents  skills/sdd-conventions
+github  skill  rlittlesii/agents  skills/spec-and-traceability
+github  skill  rlittlesii/agents  skills/technology-decisions
+github  skill  rlittlesii/agents  skills/test-from-scenarios
+
+# Role agents
+github  agent  rlittlesii/agents  .claude/agents/adversary.md
+github  agent  rlittlesii/agents  .claude/agents/architect.md
+github  agent  rlittlesii/agents  .claude/agents/auditor.md
+github  agent  rlittlesii/agents  .claude/agents/benchmarker.md
+github  agent  rlittlesii/agents  .claude/agents/bug-finder.md
+github  agent  rlittlesii/agents  .claude/agents/build.md
+github  agent  rlittlesii/agents  .claude/agents/database.md
+github  agent  rlittlesii/agents  .claude/agents/document-writer.md
+github  agent  rlittlesii/agents  .claude/agents/domain.md
+github  agent  rlittlesii/agents  .claude/agents/implementer.md
+github  agent  rlittlesii/agents  .claude/agents/observability.md
+github  agent  rlittlesii/agents  .claude/agents/organizer.md
+github  agent  rlittlesii/agents  .claude/agents/release.md
+github  agent  rlittlesii/agents  .claude/agents/spec-author.md
+github  agent  rlittlesii/agents  .claude/agents/spec-reviewer.md
+github  agent  rlittlesii/agents  .claude/agents/test-writer.md
+github  agent  rlittlesii/agents  .claude/agents/tester.md
+github  agent  rlittlesii/agents  .claude/agents/ui.md
+github  agent  rlittlesii/agents  .claude/agents/ux.md
+
+# Companion skill (this repository)
+local  skill  dandy-conventions  skills/dandy-conventions/SKILL.md

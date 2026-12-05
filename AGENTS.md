@@ -8,6 +8,12 @@ See [README.md](README.md) for purpose and layout.
 - Flutter / Dart
 - Targets: iOS, Android
 
+## Specification-Driven Development
+
+- Method: [`sdd-conventions`](.claude/skills/sdd-conventions/SKILL.md) from [RLittlesII/agents](https://github.com/RLittlesII/agents).
+- Repository specifics: [`dandy-conventions`](skills/dandy-conventions/SKILL.md).
+- Setup: run `skillfile install` first. See [README § Agents](README.md#agents).
+
 ## Conventions
 
 - Spec first: write or update the spec before code.

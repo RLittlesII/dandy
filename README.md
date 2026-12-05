@@ -36,18 +36,25 @@ _Coming soon — screenshots / GIF here._
 
 ```
 .
+├── .agents/skills/                # Codex command skills (committed) + Skillfile-installed skills (ignored)
+├── .claude/commands/              # Claude Code commands
+├── .codex/agents/                 # Codex role agents
 ├── .github/workflows/mirror.yml   # Mirrors local work items to GitHub issues
 ├── .husky/                        # Git hooks (Husky.Net); graphify rebuilds
 ├── .issue/                        # Local work items, .sequence, .goal
 ├── .spec/templates/item.yml       # Work-item template
 ├── .specht/                       # Specht manifest, schemas, templates
 ├── .mcp.json                      # Project MCP servers (specht)
+├── prompts/                       # Prompts that drove each change
+├── skills/                        # Repository-owned skills (dandy-conventions)
 ├── AGENTS.md                      # Instructions for AI coding agents
 ├── CLAUDE.md                      # Claude Code entry; imports AGENTS.md
 ├── EPISODES.md                    # Episode log for the live sessions
 ├── dotnet-tools.json              # Pinned dotnet tools (specht, husky)
 ├── LICENSE
-└── README.md
+├── README.md
+├── Skillfile                      # Skills and agents to install
+└── Skillfile.lock                 # Pinned upstream SHAs
 ```
 
 Planned once the Flutter app is scaffolded:
@@ -92,7 +99,29 @@ dotnet specht           # check the specification tree
 
 ## Agents
 
-- [Agents](https://github.com/RLittlesII/agents)
+Specification-driven development roles, method skills and commands come from
+[RLittlesII/agents](https://github.com/RLittlesII/agents), shared by Claude Code and Codex.
+[Skillfile](https://github.com/eljulians/skillfile) installs them; `Skillfile.lock` pins the upstream SHA.
+
+```sh
+skillfile install            # after cloning: deploy skills and agents
+skillfile install --update   # move to the latest RLittlesII/agents main
+```
+
+| What | Source | Installed to | Committed |
+| --- | --- | --- | --- |
+| Method skills + `dandy-conventions` | `Skillfile` | `.claude/skills/`, `.agents/skills/` | No |
+| Role agents (Claude) | `Skillfile` | `.claude/agents/` | No |
+| Claude commands (`/spec`, `/groom`, ...) | copied from RLittlesII/agents | `.claude/commands/` | Yes |
+| Codex role agents (TOML) | copied from RLittlesII/agents | `.codex/agents/` | Yes |
+| Codex command skills (`$spec`, `$groom`, ...) | copied from RLittlesII/agents | `.agents/skills/<command>/` | Yes |
+
+Skillfile sources only Markdown skills and agents, so commands and Codex TOML agents are committed copies
+taken from the same SHA as `Skillfile.lock`. Codex agents point at `.claude/agents/<role>.md` for their
+role contract, so run `skillfile install` before using either host.
+
+The companion skill [`dandy-conventions`](skills/dandy-conventions/SKILL.md) names this repository's paths,
+commands and stack for the method.
 
 ## Private Libraries
 

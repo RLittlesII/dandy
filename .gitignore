@@ -127,3 +127,23 @@ Temporary Items
 *.icloud
 
 # End of https://www.toptal.com/developers/gitignore/api/dart,flutter,macos
+### Skillfile ###
+# Installed by `skillfile install`; Skillfile + Skillfile.lock are the source of truth.
+.skillfile/cache/
+.skillfile/conflict
+/.claude/agents/
+/.claude/skills/
+/.agents/skills/*
+# Command skills Skillfile cannot source stay committed.
+!/.agents/skills/bug/
+!/.agents/skills/cleanup/
+!/.agents/skills/design/
+!/.agents/skills/design-ui/
+!/.agents/skills/document/
+!/.agents/skills/groom/
+!/.agents/skills/implement/
+!/.agents/skills/pr/
+!/.agents/skills/review/
+!/.agents/skills/ship/
+!/.agents/skills/spec/
+!/.agents/skills/test/

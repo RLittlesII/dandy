@@ -2,7 +2,7 @@
 
 ## Episode 1
 
-- [ ] Setup SDD Agents
+- [x] Setup SDD Agents
 - [ ] Verify Access to Skills
 - [x] Setup Tools
   - [x] [Specht](https://github.com/RLittlesII/specht)
