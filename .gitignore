@@ -147,3 +147,7 @@ Temporary Items
 !/.agents/skills/ship/
 !/.agents/skills/spec/
 !/.agents/skills/test/
+
+### graphify ###
+# Local knowledge graph, rebuilt by hooks; never committed.
+graphify-out/
