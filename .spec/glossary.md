@@ -1,7 +1,12 @@
+---
+title: "Glossary"
+description: "The words Dandy's specifications and scenarios use for its domain"
+type: glossary
+---
+
 # Glossary
 
-The words specifications and scenarios use for Dandy's domain. A term a claim needs and this file lacks is added
-here first.
+The words Dandy's specifications and scenarios use for its domain.
 
 | Term          | Meaning                                                                                      |
 | ------------- | -------------------------------------------------------------------------------------------- |

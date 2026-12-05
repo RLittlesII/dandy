@@ -51,20 +51,21 @@ Terms are the glossary's, `.spec/glossary.md`.
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-| ID         | Claim                                                                                                                 | Source                         | Status |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------ |
-| ALG-NGAPCE | Given the allergen list, this Feature gives every allergen with one display name.                                     | epic `0003` R5                 | Active |
-| ALG-Q1C6SK | Given the shipped allergen list, no two allergens share a display name.                                               | epic `0003` R5                 | Active |
-| ALG-LQN3GJ | Given an allergen on the list, this Feature says whether it is a species or a group.                                  | epic `0003` OQ-3               | Active |
-| ALG-MDZIZD | Given a group on the list, this Feature gives every species in it.                                                    | epic `0003` OQ-3               | Active |
-| ALG-DEZRRG | Given a species on the list, this Feature gives every group it belongs to, or none.                                   | epic `0003` OQ-3               | Active |
-| ALG-TYMHUD | Given a source and that source's name for a species on the list, this Feature resolves the name to that species.      | epic `0003` R5                 | Active |
-| ALG-JBZAAS | Given a source and that source's name for a group on the list, this Feature resolves the name to that group.          | epic `0003` R5                 | Active |
-| ALG-WYNKEE | Given two sources that name one allergen differently, this Feature resolves both names to the same allergen.          | epic `0003` R5                 | Active |
-| ALG-DQFGPE | Given a source and a name no mapping for that source covers, this Feature resolves the name to none.                  | epic `0003` § Constraints; C-2 | Active |
-| ALG-050MZB | Given a source name that resolves to none, the result carries the source name.                                        | epic `0002` § Constraints      | Active |
-| ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none. | C-2                            | Active |
-| ALG-RYIQQ4 | Given a source `0002-F1` uses, the shipped list maps every allergen name in that source's published list.             | epic `0003` R5; OQ-1           | Active |
+| ID         | Claim                                                                                                                                          | Source                         | Status |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------ |
+| ALG-NGAPCE | Given the allergen list, this Feature gives every allergen with one display name.                                                              | epic `0003` R5                 | Active |
+| ALG-Q1C6SK | Given the shipped allergen list, no two allergens share a display name.                                                                        | epic `0003` R5                 | Active |
+| ALG-LQN3GJ | Given an allergen on the list, this Feature says whether it is a species or a group.                                                           | epic `0003` OQ-3               | Active |
+| ALG-MDZIZD | Given a group on the list, this Feature gives every species in it.                                                                             | epic `0003` OQ-3               | Active |
+| ALG-DEZRRG | Given a species on the list, this Feature gives every group it belongs to, or none.                                                            | epic `0003` OQ-3               | Active |
+| ALG-TYMHUD | Given a source and that source's name for a species on the list, this Feature resolves the name to that species.                               | epic `0003` R5                 | Active |
+| ALG-JBZAAS | Given a source and that source's name for a group on the list, this Feature resolves the name to that group.                                   | epic `0003` R5                 | Active |
+| ALG-WYNKEE | Given two sources that name one allergen differently, this Feature resolves both names to the same allergen.                                   | epic `0003` R5                 | Active |
+| ALG-DQFGPE | Given a source and a name no mapping for that source covers, this Feature resolves the name to none.                                           | epic `0003` § Constraints; C-2 | Active |
+| ALG-050MZB | Given a source name that resolves to none, the result carries the source name.                                                                 | epic `0002` § Constraints      | Active |
+| ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none.                          | C-2                            | Active |
+| ALG-ME01GP | Given the shipped mappings, each source name in one source's mapping resolves to at most one allergen.                                         | epic `0003` candidate C        | Active |
+| ALG-RYIQQ4 | Given a source `0002-F1` uses and the allergen names that source published as recorded for the app's release, the shipped list maps every one. | epic `0003` R5; OQ-1           | Active |
 
 ## 4. Constraints
 
@@ -111,8 +112,6 @@ Pending: owned by `test-writer`, written after agreement.
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-Seeded with one row per claim for `test-writer`, who owns this section.
-
 | Claim ID   | Scenario                                                    | Test    | Status  |
 | ---------- | ----------------------------------------------------------- | ------- | ------- |
 | ALG-NGAPCE | Every allergen has one display name                         | Missing | Missing |
@@ -126,33 +125,44 @@ Seeded with one row per claim for `test-writer`, who owns this section.
 | ALG-DQFGPE | An unmapped source name resolves to none                    | Missing | Missing |
 | ALG-050MZB | An unresolved source name is carried in the result          | Missing | Missing |
 | ALG-UXTXGQ | A name mapped for one source does not resolve for another   | Missing | Missing |
-| ALG-RYIQQ4 | Every published name of a source Dandy uses is mapped       | Missing | Missing |
+| ALG-ME01GP | No source name maps to two allergens                        | Missing | Missing |
+| ALG-RYIQQ4 | Every recorded name of a source Dandy uses is mapped        | Missing | Missing |
 
 ## 10. Lessons / Spec Deltas
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-| Trigger                      | Change                                                                                                                                                                    | Affected IDs                                                                |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Agreement review, 2026-12-05 | Split one-name, unique-name and kind; split resolve-to-none and carried name; added the shipped-mapping claim; exact match in C-2; cross-Feature calls moved to the epics | ALG-NGAPCE, ALG-Q1C6SK, ALG-LQN3GJ, ALG-DQFGPE, ALG-050MZB, ALG-RYIQQ4, C-2 |
+| Trigger                                      | Change                                                                                                                                                                    | Affected IDs                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Agreement review, 2026-12-05                 | Split one-name, unique-name and kind; split resolve-to-none and carried name; added the shipped-mapping claim; exact match in C-2; cross-Feature calls moved to the epics | ALG-NGAPCE, ALG-Q1C6SK, ALG-LQN3GJ, ALG-DQFGPE, ALG-050MZB, ALG-RYIQQ4, C-2 |
+| Agreement re-review of `cd0e708`, 2026-12-05 | Tied the shipped-mapping claim to the names recorded for a release; added at most one allergen per source name                                                            | ALG-RYIQQ4, ALG-ME01GP                                                      |
 
 ## 11. Open Questions
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-| ID   | Question                                                                                                                             | Blocks                                         | Resolution |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
-| OQ-1 | Which species and groups does the first list hold, and which sources' names does it map? It waits on the sources `0002-F1` chooses.  | ALG-RYIQQ4                                     | Open       |
-| OQ-2 | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding. | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
+| ID   | Question                                                                                                                                                                                               | Blocks                                         | Resolution |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
+| OQ-1 | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. | ALG-RYIQQ4                                     | Open       |
+| OQ-2 | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding.                                                                   | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
 
 ## 12. Sign-off
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-| Section | Status | Reviewer      | Note                                                                                                                                             |
-| ------- | ------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1-5     | 🔴      | spec-reviewer | History: agreement review of the uncommitted tree at `11957a3`, 2026-12-05: changes requested (1 blocking, 5 major); superseded by this revision |
-| 1-5     | 🟡      | spec-reviewer | Re-review pending                                                                                                                                |
+| Section    | Status | Reviewer      | Note                                                                               |
+| ---------- | ------ | ------------- | ---------------------------------------------------------------------------------- |
+| 1, 2, 4, 5 | 🟢      | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                |
+| 3          | 🟡      | spec-reviewer | Changed after `cd0e708` (ALG-RYIQQ4 reworded, ALG-ME01GP added); re-review pending |
+| Scenarios  | 🟡      | spec-reviewer | Changed after `cd0e708` (rules split, white-space example); re-review pending      |
+
+### History
+
+| Section            | Status | Reviewer      | Note                                                                                                       |
+| ------------------ | ------ | ------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1-5, scenarios     | 🟢      | spec-reviewer | Agreement re-review of `cd0e708`, 2026-12-05: approved, eight minors to fix or record                      |
+| 1, 2               | 🟢      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: approved with minors                    |
+| 3, 4, 5, scenarios | 🔴      | spec-reviewer | Agreement review of the uncommitted tree at `11957a3`, 2026-12-05: changes requested (1 blocking, 5 major) |
 
 ## Tasks
 
