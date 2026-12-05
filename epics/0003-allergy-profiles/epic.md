@@ -6,7 +6,7 @@ type: epic
 status: needs-decomposition
 priority: med
 milestone: null
-children: []
+children: ["0003-F3"]
 created: "2026-12-05"
 updated: "2026-12-05"
 github_issue: null
@@ -25,8 +25,8 @@ profiles and the match.
 
 The need was decided by the repository owner on 2026-12-05, in discovery
 driven by `prompts/grooming-initial.prompt.md`. This file is the record of that
-decision. Nothing here is designed and no Feature specification exists. The
-cut is confirmed (OQ-4), and each Feature's id is reserved in "Features".
+decision. Nothing here is designed. The cut is confirmed (OQ-4), each Feature's
+id is reserved in "Features", and `0003-F3` is specified.
 
 ## Business Value
 
@@ -70,7 +70,7 @@ list (OQ-3) as a Feature of its own. Each Feature id is reserved; it joins
 | --------- | ------------------- | ---------------- | ----------------------------------------------------------------------------- | ---------- |
 | A         | `0003-F1`, reserved | Subject profiles | A watch list holds only allergens from Dandy's allergen list                  | R1, R2, R4 |
 | B         | `0003-F2`, reserved | Cross-reference  | A match is a function of one profile and one set of conditions, nothing else  | R3         |
-| C         | `0003-F3`, reserved | Allergen list    | Each allergen on the list resolves to the name every source uses for it, or to none | R5   |
+| C         | `0003-F3`, specified 2026-12-05 at `lib/allergens/.spec/` | Allergen list    | Every source name resolves, through that source's mapping, to one allergen on the list or to none | R5   |
 
 ## Constraints
 
@@ -79,6 +79,8 @@ list (OQ-3) as a Feature of its own. Each Feature id is reserved; it joins
 | Subjects are pets and people                                   | Owner, 2026-12-05 | A model that assumes one dog                                |
 | The first release holds one subject; the model admits any number | Owner, 2026-12-05 (OQ-1) | A model that assumes one subject; a fixed cap on subjects |
 | An allergen on a watch list is picked from Dandy's own allergen list, which maps to every source's names | Owner, 2026-12-05 (OQ-3) | Free-text allergens; a watch list in one source's names; a match that depends on which source reported |
+| A watched group matches a reading for any species in it; a group reading is a possible match for a watched species in that group, marked as coming from the group reading | Owner, 2026-12-05 (OQ-3; `0003-F3` discovery) | A group reading treated as a plain match for a species, or as no match; a watched group missing a species reading |
+| A source name that resolves to no allergen is never matched | Owner, 2026-12-05 (`0003-F3` discovery) | Matching on a source name the allergen list does not map |
 | No protected health information: a profile holds only preferences (allergens to watch, a breathing rating), kept on the device | Owner, 2026-12-05 (`0002` OQ-3) | Diagnoses, conditions, medications, medical or vet records; a profile stored off the device |
 | The household comes first; a public release must stay possible | Owner, 2026-12-05 | Accounts or multi-tenancy in this epic; a choice that rules out a store release |
 | The conditions come from epic `0002`                           | Owner, 2026-12-05 | A second retrieval of conditions owned here                 |

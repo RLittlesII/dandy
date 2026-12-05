@@ -65,7 +65,11 @@ Until then, an agent that needs one asks the human rather than inventing it.
 - Epics, as in Specht: `epics/<NNNN>-<slug>/epic.md`, `<NNNN>` the next number from `.issue/.sequence`.
   The epic file is the discovery record: the confirmed need, personas, success criteria, candidate cut and
   open questions. Features are `F<n>` within their epic, cited `<NNNN>-F<n>`.
-- Glossary: **Not established**.
+- Before the Flutter app is scaffolded, a Feature's specification may sit in the planned code folder,
+  `lib/<area>/.spec/`, ahead of its code: an exception to the method's rule that no empty code folder hosts one
+  (owner, 2026-12-05). Once `lib/` exists the default rule applies again.
+- Glossary: `.spec/glossary.md`, one for the repository. Scenarios use its words; a term a claim needs and the
+  glossary lacks is added there first.
 - Ids: the forms and grammars are `ids` and `identifiers` in [`.specht/manifest.json`](../../.specht/manifest.json);
   every Feature declares `claim_prefix`. Get an id, including one used as an example, from
   `dotnet specht mint <type> [--feature <dir>]`; never restate the forms or type an id by hand.

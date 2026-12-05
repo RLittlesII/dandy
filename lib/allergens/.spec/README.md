@@ -1,0 +1,166 @@
+---
+title: "Specification: Allergen list"
+description: "Dandy's one list of allergens, species and groups, shipped with the app, and the per-source mapping that resolves each source name to an allergen on the list, or to none"
+type: feature
+id: "F3"
+epic: "0003"
+spec_status: draft
+status: ready
+priority: med
+value: 0
+risk: 0
+rank: 0
+scored_by: null
+scored_on: null
+domain: "Allergy profiles"
+author: "spec-author"
+milestone: null
+children: []
+depends_on: []
+blocks: []
+spikes: []
+created: "2026-12-05"
+updated: "2026-12-05"
+github_issue: null
+synced_at: null
+claim_prefix: "ALG-"
+---
+
+# Specification: Allergen list
+
+## 1. Business Goal
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+Each source names allergens its own way (one says `Ragweed`, another `ragweed_pollen`), so a subject's watch list and the day's readings cannot be compared without a shared vocabulary, and the cross-reference falls back to a person doing it by hand (epic `0003` R5, OQ-3). This Feature removes that failure state: Dandy ships one allergen list of species and groups, and resolves every source name, through that source's mapping, to an allergen on the list or to none.
+
+## 2. User Needs
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| #   | Persona                                  | Need                                                            | Pain Point Today                                    |
+| --- | ---------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
+| 1   | Owner of an allergic, brachycephalic dog | Pick the dog's allergens from one list, by names she recognises | Each source uses different names                    |
+| 2   | `0003-F1` Subject profiles               | A watch list built only from allergens on the list              | N/A (internal dependency; epic `0003` candidate A)  |
+| 3   | `0003-F2` Cross-reference                | A reading and a watch list in the same terms, groups included   | N/A (internal dependency; epic `0003` candidate B)  |
+| 4   | `0002-F1` Location-scoped conditions     | Each source name translated to an allergen on the list          | N/A (internal dependency; epic `0002` § Boundaries) |
+
+Terms are the glossary's, `.spec/glossary.md`.
+
+## 3. Acceptance Criteria
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| ID         | Claim                                                                                                                 | Source                         | Status |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------ |
+| ALG-NGAPCE | Given the allergen list, this Feature gives every allergen with one display name.                                     | epic `0003` R5                 | Active |
+| ALG-Q1C6SK | Given the shipped allergen list, no two allergens share a display name.                                               | epic `0003` R5                 | Active |
+| ALG-LQN3GJ | Given an allergen on the list, this Feature says whether it is a species or a group.                                  | epic `0003` OQ-3               | Active |
+| ALG-MDZIZD | Given a group on the list, this Feature gives every species in it.                                                    | epic `0003` OQ-3               | Active |
+| ALG-DEZRRG | Given a species on the list, this Feature gives every group it belongs to, or none.                                   | epic `0003` OQ-3               | Active |
+| ALG-TYMHUD | Given a source and that source's name for a species on the list, this Feature resolves the name to that species.      | epic `0003` R5                 | Active |
+| ALG-JBZAAS | Given a source and that source's name for a group on the list, this Feature resolves the name to that group.          | epic `0003` R5                 | Active |
+| ALG-WYNKEE | Given two sources that name one allergen differently, this Feature resolves both names to the same allergen.          | epic `0003` R5                 | Active |
+| ALG-DQFGPE | Given a source and a name no mapping for that source covers, this Feature resolves the name to none.                  | epic `0003` § Constraints; C-2 | Active |
+| ALG-050MZB | Given a source name that resolves to none, the result carries the source name.                                        | epic `0002` § Constraints      | Active |
+| ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none. | C-2                            | Active |
+| ALG-RYIQQ4 | Given a source `0002-F1` uses, the shipped list maps every allergen name in that source's published list.             | epic `0003` R5; OQ-1           | Active |
+
+## 4. Constraints
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| ID  | Constraint                                                                                                                  | Rules Out                                                                                      |
+| --- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| C-1 | The allergen list and every mapping ship with the app and change only with an app update (decision BASYVE).                 | Downloading or refreshing the list remotely; a user adding an allergen.                        |
+| C-2 | A source name resolves only through a mapping written for that source, on an exact, case-sensitive match (decision BASYVE). | Fuzzy matching; ignoring case or white space; a name mapped for one source applied to another. |
+| C-3 | The list names allergens only; it holds nothing about a subject (epic `0003` § Constraints, no health information).         | Severity, symptoms, or any subject's data on the list.                                         |
+
+## 5. Out of Scope
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| #   | Item                                                                                    | Exclusion Reason                                                                         |
+| --- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1   | Matching a reading to a watch list, including a group reading against a watched species | `0003-F2` Cross-reference; epic `0003` § Constraints                                     |
+| 2   | Showing a reading whose source name resolves to none                                    | `0002-F3` Conditions list; epic `0002` § Constraints                                     |
+| 3   | Picking allergens for a subject                                                         | `0003-F1` Subject profiles                                                               |
+| 4   | Retrieving readings and choosing the sources                                            | `0002-F1` Location-scoped conditions                                                     |
+| 5   | Names from anywhere but a source, such as a vet's list                                  | Only sources' names are mapped; a vet's term is picked from the list by its display name |
+| 6   | Updating the list without an app update                                                 | C-1                                                                                      |
+
+## 6. Concern Separation
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+Pending: owned by `architect`, written after agreement.
+
+## 7. Technical Design
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+Pending: owned by `architect`, written after agreement.
+
+## 8. Testing Strategy
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+Pending: owned by `test-writer`, written after agreement.
+
+## 9. Traceability Matrix
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+Seeded with one row per claim for `test-writer`, who owns this section.
+
+| Claim ID   | Scenario                                                    | Test    | Status  |
+| ---------- | ----------------------------------------------------------- | ------- | ------- |
+| ALG-NGAPCE | Every allergen has one display name                         | Missing | Missing |
+| ALG-Q1C6SK | No two allergens on the shipped list share a display name   | Missing | Missing |
+| ALG-LQN3GJ | Every allergen is a species or a group                      | Missing | Missing |
+| ALG-MDZIZD | A group gives its species                                   | Missing | Missing |
+| ALG-DEZRRG | A species gives its groups                                  | Missing | Missing |
+| ALG-TYMHUD | A source's species name resolves to the species             | Missing | Missing |
+| ALG-JBZAAS | A source's group name resolves to the group                 | Missing | Missing |
+| ALG-WYNKEE | Two sources' names for one allergen resolve to the same one | Missing | Missing |
+| ALG-DQFGPE | An unmapped source name resolves to none                    | Missing | Missing |
+| ALG-050MZB | An unresolved source name is carried in the result          | Missing | Missing |
+| ALG-UXTXGQ | A name mapped for one source does not resolve for another   | Missing | Missing |
+| ALG-RYIQQ4 | Every published name of a source Dandy uses is mapped       | Missing | Missing |
+
+## 10. Lessons / Spec Deltas
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| Trigger                      | Change                                                                                                                                                                    | Affected IDs                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Agreement review, 2026-12-05 | Split one-name, unique-name and kind; split resolve-to-none and carried name; added the shipped-mapping claim; exact match in C-2; cross-Feature calls moved to the epics | ALG-NGAPCE, ALG-Q1C6SK, ALG-LQN3GJ, ALG-DQFGPE, ALG-050MZB, ALG-RYIQQ4, C-2 |
+
+## 11. Open Questions
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| ID   | Question                                                                                                                             | Blocks                                         | Resolution |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
+| OQ-1 | Which species and groups does the first list hold, and which sources' names does it map? It waits on the sources `0002-F1` chooses.  | ALG-RYIQQ4                                     | Open       |
+| OQ-2 | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding. | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
+
+## 12. Sign-off
+
+<!-- last written by: spec-author, 2026-12-05 -->
+
+| Section | Status | Reviewer      | Note                                                                                                                                             |
+| ------- | ------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1-5     | 🔴      | spec-reviewer | History: agreement review of the uncommitted tree at `11957a3`, 2026-12-05: changes requested (1 blocking, 5 major); superseded by this revision |
+| 1-5     | 🟡      | spec-reviewer | Re-review pending                                                                                                                                |
+
+## Tasks
+
+None cut; the agreement awaits review.
+
+## Scoring
+
+| Field | Value | Basis          |
+| ----- | ----- | -------------- |
+| value | 0     | Not yet scored |
+| risk  | 0     | Not yet scored |
