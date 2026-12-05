@@ -86,10 +86,10 @@ git config merge.graphify.driver "graphify merge-driver %O %A %B"
 dotnet specht           # check the specification tree
 ```
 
-- **Specht** — manifest in `.specht/manifest.json`. Claims, Scenarios, Decisions, ADRs and Lessons use
+- **Specht** — manifest in `.specht/manifest.json`. Claims, Scenarios, a Feature's open questions, Decisions, ADRs and Lessons use
   uppercase nanoid ids from `dotnet specht mint <type>` (6 letters or digits; 8 letters for ADRs and Lessons). Epics take
   the next work-item number (`epics/<NNNN>-<slug>/epic.md`); Features are `F<n>` within their epic, cited
-  `<NNNN>-F<n>`, as in Specht.
+  `<NNNN>-F<n>`, as in Specht. An epic's open questions stay `OQ-<n>`: Specht mints a question id only for a Feature.
 - **Work items** — local files are the source of truth: `**/.issue/<NNNN>-<slug>.yml` (see
   `.spec/templates/item.yml`), the last id in `.issue/.sequence`, milestones in `.issue/.goal`. On push to `main`,
   `.github/workflows/mirror.yml` mirrors them one way to GitHub issues and milestones.

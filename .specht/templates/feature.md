@@ -3,7 +3,7 @@ title: "Specification: {{feature_title}}"
 description: "{{one_line_summary}}"
 type: feature
 claim_prefix: "{{CLAIM_PREFIX}}"
-id: "{{feature_id}}"
+id: "F{{n}}"
 epic: "{{epic_id}}"
 spec_status: draft
 status: ready

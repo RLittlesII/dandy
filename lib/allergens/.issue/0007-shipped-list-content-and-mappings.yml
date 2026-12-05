@@ -19,7 +19,7 @@ summary: |
   The allergen list and the per-source mappings that ship with the app, and
   the record of each source's published names they are checked against.
   Blocked on spike 0008: the content cannot be written until the sources are
-  chosen (spec § 11 OQ-1). Depends on 0005 and 0006: the content is data in
+  chosen (spec § 11 QUESTION-CTRI6X). Depends on 0005 and 0006: the content is data in
   their shape, and ALG-RYIQQ4 is checked by resolving through 0006.
 acceptance_criteria:
   - "ALG-Q1C6SK — unique display names on the shipped list"
@@ -30,7 +30,7 @@ decisions:
   - |
     2026-12-05, organizer, /groom: risk 3. Content is unknown until the
     sources are chosen, and recording each source's published names for a
-    release has no settled home yet (OQ-1). Value inherits from 0004.
+    release has no settled home yet (QUESTION-CTRI6X). Value inherits from 0004.
 out_of_scope:
   - "Choosing the sources (spike 0008; 0002-F1, spec § 5 row 4)."
   - "Updating the list without an app update (spec § 5 row 6, C-1)."

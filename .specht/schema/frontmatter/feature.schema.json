@@ -40,12 +40,12 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[A-Z]{6}$",
+      "pattern": "^F[0-9]+[a-z]?$",
       "description": "Feature id, scoped to its epic. Permanent."
     },
     "epic": {
       "type": "string",
-      "pattern": "^[A-Z]{6}$"
+      "pattern": "^[0-9]{4}$"
     },
     "type": {
       "const": "feature"
@@ -131,7 +131,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[A-Z]{6}-[0-9]{2}$"
+        "pattern": "^[0-9]{4}-[0-9]{2}$"
       }
     },
     "depends_on": {
@@ -139,7 +139,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^([A-Z]{6}/)?[A-Z]{6}$"
+        "pattern": "^([0-9]{4}/)?F[0-9]+[a-z]?$"
       }
     },
     "blocks": {
@@ -147,7 +147,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^([A-Z]{6}/)?[A-Z]{6}$"
+        "pattern": "^([0-9]{4}/)?F[0-9]+[a-z]?$"
       },
       "description": "Derived from the dependency graph."
     },
@@ -156,7 +156,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[A-Z]{6}-[0-9]{2}$"
+        "pattern": "^[0-9]{4}-[0-9]{2}$"
       }
     },
     "created": {

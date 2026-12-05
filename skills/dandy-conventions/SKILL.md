@@ -64,7 +64,8 @@ Until then, an agent that needs one asks the human rather than inventing it.
 - Default layout from [`sdd-conventions`](../sdd-conventions/SKILL.md) § "Spec layout".
 - Epics, as in Specht: `epics/<NNNN>-<slug>/epic.md`, `<NNNN>` the next number from `.issue/.sequence`.
   The epic file is the discovery record: the confirmed need, personas, success criteria, candidate cut and
-  open questions. Features are `F<n>` within their epic, cited `<NNNN>-F<n>`.
+  open questions. Features are `F<n>` within their epic, cited `<NNNN>-F<n>`. An epic's open questions are
+  `OQ-<n>`, cited `<NNNN> OQ-<n>`: Specht mints a question id only for a Feature.
 - Before the Flutter app is scaffolded, a Feature's specification may sit in the planned code folder,
   `lib/<area>/.spec/`, ahead of its code: an exception to the method's rule that no empty code folder hosts one
   (owner, 2026-12-05). Once the Flutter app is scaffolded (`pubspec.yaml` exists) the default rule applies again.

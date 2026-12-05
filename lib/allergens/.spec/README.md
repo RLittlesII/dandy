@@ -23,7 +23,7 @@ created: "2026-12-05"
 updated: "2026-12-05"
 github_issue: null
 synced_at: null
-claim_prefix: "ALG-"
+claim_prefix: "ALG"
 ---
 
 # Specification: Allergen list
@@ -65,7 +65,7 @@ Terms are the glossary's, `.spec/glossary.md`.
 | ALG-050MZB | Given a source name that resolves to none, the result carries the source name.                                                                 | epic `0002` § Constraints      | Active |
 | ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none.                          | C-2                            | Active |
 | ALG-ME01GP | Given the shipped mappings, no source's mapping lists one source name against two allergens.                                                   | epic `0003` candidate C        | Active |
-| ALG-RYIQQ4 | Given a source `0002-F1` uses and the allergen names that source published as recorded for the app's release, the shipped list maps every one. | epic `0003` R5; OQ-1           | Active |
+| ALG-RYIQQ4 | Given a source `0002-F1` uses and the allergen names that source published as recorded for the app's release, the shipped list maps every one. | epic `0003` R5; QUESTION-CTRI6X           | Active |
 
 ## 4. Constraints
 
@@ -144,8 +144,8 @@ Pending: owned by `test-writer`, written after agreement.
 
 | ID   | Question                                                                                                                                                                                               | Blocks                                         | Resolution |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
-| OQ-1 | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. | ALG-RYIQQ4                                     | Open       |
-| OQ-2 | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding.                                                                   | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
+| QUESTION-CTRI6X | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. | ALG-RYIQQ4                                     | Open       |
+| QUESTION-LH4FFV | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding.                                                                   | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
 
 ## 12. Sign-off
 
