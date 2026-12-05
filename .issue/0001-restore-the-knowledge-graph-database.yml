@@ -1,0 +1,32 @@
+id: "0001"
+type: chore
+title: Restore the knowledge graph database
+status: ready
+value: 2
+risk: 1
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  The knowledge MCP server reaches the local Neo4j server on port 7687,
+  but its `neo4j` database is offline. `SHOW DATABASES` reports the
+  `system` database online and `neo4j` offline with "An error occurred!
+  Unable to start `DatabaseId{670df27f[neo4j]}`." Every Cypher read
+  through the knowledge MCP fails with Neo.TransientError.General.
+  DatabaseUnavailable. The cause is in the Neo4j server's debug.log;
+  likely candidates are disk space, a corrupt store, a store version
+  mismatch after an upgrade, or a stale lock file.
+acceptance_criteria:
+  - "The cause of the start failure is named from the Neo4j debug.log."
+  - "The `neo4j` database reports online in SHOW DATABASES."
+  - "A read Cypher query through the knowledge MCP returns a result."
+decisions: []
+out_of_scope:
+  - "Changing what the knowledge graph holds or how it is populated."
+  - "App code; this is local development tooling only."
