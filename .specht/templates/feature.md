@@ -2,7 +2,8 @@
 title: "Specification: {{feature_title}}"
 description: "{{one_line_summary}}"
 type: feature
-id: "F{{n}}"
+claim_prefix: "{{CLAIM_PREFIX}}"
+id: "{{feature_id}}"
 epic: "{{epic_id}}"
 spec_status: draft
 status: ready
@@ -66,7 +67,7 @@ synced_at: null
 
 | ID    | Claim     | Source     | Status |
 | ----- | --------- | ---------- | ------ |
-| B-001 | {{claim}} | {{source}} | Active |
+| {{CLAIM_PREFIX}}-{{claim_id}} | {{claim}} | {{source}} | Active |
 
 <!-- One falsifiable Given/this Feature statement per permanent ID.
      Withdraw rather than delete or renumber. -->
@@ -122,7 +123,7 @@ synced_at: null
 
 | Claim ID | Scenario     | Test    | Status  |
 | -------- | ------------ | ------- | ------- |
-| B-001    | {{scenario}} | Missing | Missing |
+| {{CLAIM_PREFIX}}-{{claim_id}} | {{scenario}} | Missing | Missing |
 
 <!-- Each § 3 ID appears once, anchored by its scenario tag. All concrete test
      names and locators belong here; verify targets exist. Covered requires
@@ -147,7 +148,7 @@ synced_at: null
 
 | ID   | Question     | Blocks       | Resolution |
 | ---- | ------------ | ------------ | ---------- |
-| OQ-1 | {{question}} | {{claim_id}} | Open       |
+| QUESTION-{{question_id}} | {{question}} | {{claim_id}} | Open       |
 
 <!-- Resolve in place with date and decision. None. is valid. -->
 

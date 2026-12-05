@@ -18,15 +18,15 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}$"
+      "pattern": "^[A-Z]{6}-[0-9]{2}$"
     },
     "parent": {
       "type": "string",
-      "pattern": "^([0-9]{4}-)?F[0-9]+[a-z]?$"
+      "pattern": "^([A-Z]{6}-)?[A-Z]{6}$"
     },
     "epic": {
       "type": "string",
-      "pattern": "^[0-9]{4}$"
+      "pattern": "^[A-Z]{6}$"
     },
     "type": {
       "enum": [
@@ -103,7 +103,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[0-9]{4}-[0-9]{2}$"
+        "pattern": "^[A-Z]{6}-[0-9]{2}$"
       }
     },
     "created": {

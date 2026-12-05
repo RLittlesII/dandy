@@ -63,6 +63,9 @@ Until then, an agent that needs one asks the human rather than inventing it.
 
 - Default layout from [`sdd-conventions`](../sdd-conventions/SKILL.md) § "Spec layout".
 - Glossary and epic blank: **Not established**.
+- Ids: the forms and grammars are `ids` and `identifiers` in [`.specht/manifest.json`](../../.specht/manifest.json);
+  every Feature declares `claim_prefix`. Get an id, including one used as an example, from
+  `dotnet specht mint <type> [--feature <dir>]`; never restate the forms or type an id by hand.
 
 ## Next work
 

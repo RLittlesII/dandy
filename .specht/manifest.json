@@ -1,5 +1,6 @@
 {
   "schemaVersion": "0.5.0",
+  "schemaSource": "disk",
   "$comment": "Not a JSON Schema. The ordered section manifest Specht rule SPEC2001 reads, kept as data so the section contract - the twelve numbered sections plus Tasks and Scoring - lives in one place rather than as a string array in C#.",
   "layouts": [
     {
@@ -87,7 +88,7 @@
   },
   "ids": {
     "claim": {
-      "form": "{prefix}{id}",
+      "form": "{prefix}-{id}",
       "plain": "B-{id}",
       "id": "[A-Z]{6}",
       "mint": {
@@ -103,11 +104,18 @@
       "id": "[0-9]+|[0-9a-hjkmnp-tv-z]{6}|[0-9a-hjkmnp-tv-z]{13}"
     },
     "openQuestion": {
-      "plain": "OQ-{id}",
-      "id": "[0-9]+|[0-9a-hjkmnp-tv-z]{6}|[0-9a-hjkmnp-tv-z]{13}"
+      "plain": "QUESTION-{id}",
+      "id": "[A-Z]{6}",
+      "mint": {
+        "strategy": "nanoid",
+        "nanoid": {
+          "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "size": 6
+        }
+      }
     },
     "scenario": {
-      "plain": "S-{id}",
+      "plain": "SCENARIO-{id}",
       "id": "[A-Z]{6}",
       "mint": {
         "strategy": "nanoid",

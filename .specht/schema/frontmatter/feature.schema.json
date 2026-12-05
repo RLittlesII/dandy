@@ -26,7 +26,8 @@
     "created",
     "updated",
     "github_issue",
-    "synced_at"
+    "synced_at",
+    "claim_prefix"
   ],
   "properties": {
     "title": {
@@ -39,12 +40,12 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^F[0-9]+[a-z]?$",
+      "pattern": "^[A-Z]{6}$",
       "description": "Feature id, scoped to its epic. Permanent."
     },
     "epic": {
       "type": "string",
-      "pattern": "^[0-9]{4}$"
+      "pattern": "^[A-Z]{6}$"
     },
     "type": {
       "const": "feature"
@@ -130,7 +131,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[0-9]{4}-[0-9]{2}$"
+        "pattern": "^[A-Z]{6}-[0-9]{2}$"
       }
     },
     "depends_on": {
@@ -138,7 +139,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^([0-9]{4}/)?F[0-9]+[a-z]?$"
+        "pattern": "^([A-Z]{6}/)?[A-Z]{6}$"
       }
     },
     "blocks": {
@@ -146,7 +147,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^([0-9]{4}/)?F[0-9]+[a-z]?$"
+        "pattern": "^([A-Z]{6}/)?[A-Z]{6}$"
       },
       "description": "Derived from the dependency graph."
     },
@@ -155,7 +156,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[0-9]{4}-[0-9]{2}$"
+        "pattern": "^[A-Z]{6}-[0-9]{2}$"
       }
     },
     "created": {
@@ -187,8 +188,8 @@
     },
     "claim_prefix": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "The Feature's own claim prefix: each claim id is this literal text, three ASCII digits and an optional lowercase letter, in place of the manifest's identifiers.claim. Optional: absent, the manifest's grammar applies."
+      "pattern": "^[A-Z][A-Z0-9]*$",
+      "description": "The Feature's own claim prefix, upper-case letters and digits. Each claim id is this prefix, a hyphen and the minted id (manifest ids.claim.form), e.g. POLLEN-ABCDEF. Required in Dandy."
     }
   },
   "allOf": [

@@ -26,7 +26,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[0-9]{4}$"
+      "pattern": "^[A-Z]{6}$"
     },
     "type": {
       "const": "epic"
@@ -63,7 +63,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^([0-9]{4}-)?F[0-9]+[a-z]?$"
+        "pattern": "^([A-Z]{6}-)?[A-Z]{6}$"
       },
       "description": "Feature ids, written in the qualified <epic>-F<n> form."
     },
