@@ -45,7 +45,7 @@ Until then, an agent that needs one asks the human rather than inventing it.
 
 ## Questions
 
-- Answers recorded in the owning specification; settled questions: none yet.
+- Answers recorded in the owning specification, or the owning epic before one exists; settled questions: none yet.
 
 ## Working records
 
@@ -62,7 +62,10 @@ Until then, an agent that needs one asks the human rather than inventing it.
 ## Specs
 
 - Default layout from [`sdd-conventions`](../sdd-conventions/SKILL.md) § "Spec layout".
-- Glossary and epic blank: **Not established**.
+- Epics, as in Specht: `epics/<NNNN>-<slug>/epic.md`, `<NNNN>` the next number from `.issue/.sequence`.
+  The epic file is the discovery record: the confirmed need, personas, success criteria, candidate cut and
+  open questions. Features are `F<n>` within their epic, cited `<NNNN>-F<n>`.
+- Glossary: **Not established**.
 - Ids: the forms and grammars are `ids` and `identifiers` in [`.specht/manifest.json`](../../.specht/manifest.json);
   every Feature declares `claim_prefix`. Get an id, including one used as an example, from
   `dotnet specht mint <type> [--feature <dir>]`; never restate the forms or type an id by hand.

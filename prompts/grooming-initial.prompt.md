@@ -1,0 +1,2 @@
+I want to use /spec command to start the grooming on this repository.  The README and AGENTS have some information to start.
+But we should start at the beginning and define what the application is, who uses it, and how it adds value to the user.

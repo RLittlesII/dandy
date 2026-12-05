@@ -87,8 +87,9 @@ dotnet specht           # check the specification tree
 ```
 
 - **Specht** — manifest in `.specht/manifest.json`. Claims, Scenarios, Decisions, ADRs and Lessons use
-  uppercase nanoid ids from `dotnet specht mint <type>` (6 letters; 8 for ADRs and Lessons). Features and Epics
-  follow the same `[A-Z]{6}` grammar but are not mintable by Specht yet.
+  uppercase nanoid ids from `dotnet specht mint <type>` (6 letters; 8 for ADRs and Lessons). Epics take
+  the next work-item number (`epics/<NNNN>-<slug>/epic.md`); Features are `F<n>` within their epic, cited
+  `<NNNN>-F<n>`, as in Specht.
 - **Work items** — local files are the source of truth: `**/.issue/<NNNN>-<slug>.yml` (see
   `.spec/templates/item.yml`), the last id in `.issue/.sequence`, milestones in `.issue/.goal`. On push to `main`,
   `.github/workflows/mirror.yml` mirrors them one way to GitHub issues and milestones.
