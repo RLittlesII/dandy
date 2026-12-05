@@ -4,7 +4,7 @@ description: "Dandy's one list of allergens, species and groups, shipped with th
 type: feature
 id: "F3"
 epic: "0003"
-spec_status: draft
+spec_status: approved
 status: ready
 priority: med
 value: 0
@@ -154,8 +154,8 @@ Pending: owned by `test-writer`, written after agreement.
 | Section    | Status | Reviewer      | Note                                                                                              |
 | ---------- | ------ | ------------- | ------------------------------------------------------------------------------------------------- |
 | 1, 2, 4, 5 | 🟢      | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                               |
-| 3          | 🟡      | spec-reviewer | Approved at `ea985f3`; ALG-ME01GP reworded since; re-review pending                               |
-| Scenarios  | 🟡      | spec-reviewer | Approved at `ea985f3`; ALG-ME01GP scenario and first rule title reworded since; re-review pending |
+| 3          | 🟢      | spec-reviewer | Agreement re-review approved at `d7c7261`, 2026-12-05; no findings                                |
+| Scenarios  | 🟢      | spec-reviewer | Agreement re-review approved at `d7c7261`, 2026-12-05; no findings                                |
 
 ### History
 
@@ -168,7 +168,7 @@ Pending: owned by `test-writer`, written after agreement.
 
 ## Tasks
 
-None cut; the agreement awaits review.
+None cut; the agreement is approved and awaits grooming.
 
 ## Scoring
 
