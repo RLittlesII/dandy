@@ -1,0 +1,36 @@
+id: "0007"
+type: task
+title: Shipped list content and mappings
+status: blocked
+risk: 3
+parent: "0004"
+children: []
+depends_on: ["0005", "0006"]
+spikes: ["0008"]
+spec: lib/allergens/.spec/README.md
+claims:
+  - ALG-Q1C6SK
+  - ALG-ME01GP
+  - ALG-RYIQQ4
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  The allergen list and the per-source mappings that ship with the app, and
+  the record of each source's published names they are checked against.
+  Blocked on spike 0008: the content cannot be written until the sources are
+  chosen (spec § 11 OQ-1). Depends on 0005 and 0006: the content is data in
+  their shape, and ALG-RYIQQ4 is checked by resolving through 0006.
+acceptance_criteria:
+  - "ALG-Q1C6SK — unique display names on the shipped list"
+  - "ALG-ME01GP — one allergen per source name in the mapping data; hazard: a duplicate hidden behind the first match"
+  - "ALG-RYIQQ4 — every recorded name of a used source is mapped"
+  - "§ 9 carries a row naming a test for each id above."
+decisions:
+  - |
+    2026-12-05, organizer, /groom: risk 3. Content is unknown until the
+    sources are chosen, and recording each source's published names for a
+    release has no settled home yet (OQ-1). Value inherits from 0004.
+out_of_scope:
+  - "Choosing the sources (spike 0008; 0002-F1, spec § 5 row 4)."
+  - "Updating the list without an app update (spec § 5 row 6, C-1)."

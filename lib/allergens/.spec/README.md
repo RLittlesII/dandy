@@ -5,13 +5,13 @@ type: feature
 id: "F3"
 epic: "0003"
 spec_status: approved
-status: ready
+status: ready-for-architecture
 priority: med
-value: 0
-risk: 0
+value: 4
+risk: 2
 rank: 0
-scored_by: null
-scored_on: null
+scored_by: "organizer"
+scored_on: "2026-12-05"
 domain: "Allergy profiles"
 author: "spec-author"
 milestone: null
@@ -168,11 +168,17 @@ Pending: owned by `test-writer`, written after agreement.
 
 ## Tasks
 
-None cut; the agreement is approved and awaits grooming.
+Cut 2026-12-05 by `/groom`; delivery state lives in Feature item `0004`.
+
+| Item   | Type | Title                                    | Claims                                                         | Depends on                    |
+| ------ | ---- | ---------------------------------------- | -------------------------------------------------------------- | ----------------------------- |
+| `0005` | task | List of species and groups, with lookups | ALG-NGAPCE, ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG                 | —                             |
+| `0006` | task | Per-source name resolution               | ALG-TYMHUD, ALG-JBZAAS, ALG-WYNKEE, ALG-DQFGPE, ALG-050MZB, ALG-UXTXGQ | `0005`                 |
+| `0007` | task | Shipped list content and mappings        | ALG-Q1C6SK, ALG-ME01GP, ALG-RYIQQ4                             | `0005`, `0006`; spike `0008`  |
 
 ## Scoring
 
 | Field | Value | Basis          |
 | ----- | ----- | -------------- |
-| value | 0     | Not yet scored |
-| risk  | 0     | Not yet scored |
+| value | 4     | Every `0003` Feature and `0002-F1` resolve names through this list |
+| risk  | 2     | Pure data shipped with the app, no network; provisional until design |

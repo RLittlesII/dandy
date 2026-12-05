@@ -1,0 +1,43 @@
+id: "0006"
+type: task
+title: Per-source name resolution
+status: ready-for-architecture
+risk: 2
+parent: "0004"
+children: []
+depends_on: ["0005"]
+spikes: []
+spec: lib/allergens/.spec/README.md
+claims:
+  - ALG-TYMHUD
+  - ALG-JBZAAS
+  - ALG-WYNKEE
+  - ALG-DQFGPE
+  - ALG-050MZB
+  - ALG-UXTXGQ
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  Resolve a source name, through that source's mapping only, on an exact,
+  case-sensitive match (C-2, decision BASYVE), to an allergen on the list or
+  to none, carrying the source name in the result. Depends on 0005: a name
+  resolves to an allergen of the list's shape, so the list must exist first.
+  0002-F1's reading work will depend on this task.
+acceptance_criteria:
+  - "ALG-TYMHUD — source species name resolves"
+  - "ALG-JBZAAS — source group name resolves"
+  - "ALG-WYNKEE — two sources, same allergen"
+  - "ALG-DQFGPE — unmapped name resolves to none; hazard: a tolerant match (case, white space)"
+  - "ALG-050MZB — result carries the source name"
+  - "ALG-UXTXGQ — no cross-source resolution"
+  - "§ 9 carries a row naming a test for each id above."
+decisions:
+  - |
+    2026-12-05, organizer, /groom: risk 2. Per-source mapping with exact
+    match; the hazard is a lookup that leaks across sources or tolerates
+    case. Value inherits from 0004.
+out_of_scope:
+  - "The real sources' mappings (task 0007)."
+  - "Matching a resolved allergen to a watch list (0003-F2, spec § 5 row 1)."
+  - "Showing an unresolved reading (0002-F3, spec § 5 row 2)."

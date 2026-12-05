@@ -1,0 +1,37 @@
+id: "0005"
+type: task
+title: List of species and groups, with lookups
+status: ready-for-architecture
+risk: 1
+parent: "0004"
+children: []
+depends_on: []
+spikes: []
+spec: lib/allergens/.spec/README.md
+claims:
+  - ALG-NGAPCE
+  - ALG-LQN3GJ
+  - ALG-MDZIZD
+  - ALG-DEZRRG
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  The allergen list's shape: each allergen with one display name, as a
+  species or a group, and the lookups between groups and their species.
+  Static data with no dependency; exercised against the scenario
+  Background's list, not the shipped content (0007).
+acceptance_criteria:
+  - "ALG-NGAPCE — one display name"
+  - "ALG-LQN3GJ — species or group"
+  - "ALG-MDZIZD — group gives its species"
+  - "ALG-DEZRRG — species gives its groups, or none"
+  - "§ 9 carries a row naming a test for each id above."
+decisions:
+  - |
+    2026-12-05, organizer, /groom: risk 1. Static, in-memory data with two
+    lookups. Value inherits from 0004.
+out_of_scope:
+  - "Resolving a source name (task 0006)."
+  - "What the shipped list holds (task 0007)."
+  - "Whether species and groups survive design: spec § 11 OQ-2, answered in /design."

@@ -1,0 +1,65 @@
+id: "0004"
+type: feature
+title: Allergen list
+status: ready-for-architecture
+value: 4
+risk: 2
+parent: "0003"
+children: ["0005", "0006", "0007"]
+depends_on: []
+spikes: []
+spec: lib/allergens/.spec/README.md
+claims:
+  - ALG-NGAPCE
+  - ALG-Q1C6SK
+  - ALG-LQN3GJ
+  - ALG-MDZIZD
+  - ALG-DEZRRG
+  - ALG-TYMHUD
+  - ALG-JBZAAS
+  - ALG-WYNKEE
+  - ALG-DQFGPE
+  - ALG-050MZB
+  - ALG-UXTXGQ
+  - ALG-ME01GP
+  - ALG-RYIQQ4
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  As the owner of an allergic dog I want every source's allergen names
+  translated to one list I recognise, so that the dog's watch list and the
+  day's readings can be compared without me. Delivered through tasks 0005
+  (the list and its lookups), 0006 (per-source name resolution) and 0007
+  (the shipped content and mappings).
+acceptance_criteria:
+  - "ALG-NGAPCE — one display name"
+  - "ALG-Q1C6SK — unique display names on the shipped list"
+  - "ALG-LQN3GJ — species or group"
+  - "ALG-MDZIZD — group gives its species"
+  - "ALG-DEZRRG — species gives its groups, or none"
+  - "ALG-TYMHUD — source species name resolves"
+  - "ALG-JBZAAS — source group name resolves"
+  - "ALG-WYNKEE — two sources, same allergen"
+  - "ALG-DQFGPE — unmapped name resolves to none"
+  - "ALG-050MZB — result carries the source name"
+  - "ALG-UXTXGQ — no cross-source resolution"
+  - "ALG-ME01GP — one allergen per source name in the mapping data"
+  - "ALG-RYIQQ4 — every recorded name of a used source is mapped"
+  - "§ 9 carries a row naming a test for each id above."
+decisions:
+  - |
+    2026-12-05, organizer, /groom: value 4. Every 0003 Feature and 0002-F1
+    resolve names through this list, so it sits under both epics' paths.
+  - |
+    2026-12-05, organizer, /groom: risk 2, provisional until /design. Pure
+    data shipped with the app, no network (decision BASYVE).
+  - |
+    2026-12-05, organizer, /groom: the cycle between 0003-F3 (waits on the
+    sources 0002-F1 chooses) and 0002-F1 (reads this mapping) is broken by
+    narrowing the edge. Only task 0007 waits on the source choice, through
+    spike 0008; 0002-F1's reading work will depend on 0006, not on this
+    Feature. Rejected: merging the two Features, which would join two
+    epics' scopes.
+out_of_scope:
+  - "Everything in § 5 of the spec: matching (0003-F2), showing unresolved readings (0002-F3), picking allergens (0003-F1), choosing sources and retrieving readings (0002-F1, spike 0008), non-source names, remote updates."

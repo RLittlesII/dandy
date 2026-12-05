@@ -1,0 +1,33 @@
+id: "0008"
+type: spike
+title: Choose the readings sources
+status: ready
+value: 4
+risk: 3
+parent: "0002"
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  Choose the source or sources Dandy reads allergen and air quality
+  conditions from, for the US first with no US-only lock-in (epic 0002
+  § Constraints). Unblocks task 0007 (0003-F3's shipped content, spec § 11
+  OQ-1) and the specification of 0002-F1. Belongs to epic 0002 because
+  choosing sources is 0002-F1's scope.
+acceptance_criteria:
+  - "Candidate sources are compared on allergen coverage (species, groups), air measures, US coverage and reach beyond it, terms of use, keys and cost, and rate limits."
+  - "The chosen sources are recorded with the reason and the rejected options."
+  - "Each chosen source's published allergen names are captured, with where that record lives for a release (0003-F3 OQ-1)."
+  - "Findings that change epic 0002 or 0003-F3 are routed to their owners as open questions or spec deltas."
+decisions:
+  - |
+    2026-12-05, organizer, /groom: value 4, it unblocks 0003-F3's content and
+    0002-F1. Risk 3: source terms, coverage and keys are unknown.
+out_of_scope:
+  - "Writing 0002-F1's specification or any retrieval code."
+  - "Writing the shipped list or mappings (task 0007)."
