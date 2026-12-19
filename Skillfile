@@ -1,8 +1,10 @@
+install  claude-code  local
+install  codex  local
+
 # AI tooling for Claude Code and Codex. Run `skillfile install` after cloning.
 # Codex reads repo skills from .agents/skills, so it gets an install-path.
 # Source: https://github.com/RLittlesII/agents (tracks main; Skillfile.lock pins the SHA)
 
-install  claude-code  local
 install-path  codex  skill  .agents/skills
 
 # Method skills

@@ -3,7 +3,7 @@
 ## Episode 1
 
 - [x] Setup SDD Agents
-- [ ] Verify Access to Skills
+- [X] Verify Access to Skills
 - [x] Setup Tools
   - [x] [Specht](https://github.com/RLittlesII/specht)
   - [x] [Graphify](https://github.com/Graphify-Labs/graphify)
