@@ -69,11 +69,12 @@ What it costs them today:
 | R4 | Breathing conditions are overall AQI, dust, aerosol optical depth and ozone on its own, not pollen alone | Must  |
 | R5 | When a source reports a change during the day, the change shows in the app, and a notification is sent when the change crosses a subject's threshold, rising or falling back (all-clear) | Should |
 | R6 | When the conditions cannot be fetched at the morning time, a notification says so, and the update is sent once they can be | Must |
+| R7 | The readings of each of the last 14 Dandy days stay browsable by day | Should |
 
 ## Features
 
 The cut was confirmed by the owner on 2026-12-05 (OQ-7), with the failed fetch
-split out of the morning update. Each Feature id is reserved; it joins
+split out of the morning update. Candidate F was added by the owner on 2026-12-20 (OQ-26). Each Feature id is reserved; it joins
 `children` when its specification is written. Each Feature owns the user
 settings for its own behaviour; there is no settings Feature.
 
@@ -84,6 +85,7 @@ settings for its own behaviour; there is no settings Feature.
 | C         | `0002-F3`, reserved | Conditions list            | Every condition retrieved is browsable, not only those the notification named           | None                                     | R3     |
 | D         | `0002-F4`, reserved | Intraday changes           | A change is reported against the reading it replaces; only a threshold crossing notifies | Intraday notifications off | R5     |
 | E         | `0002-F5`, reserved | Unavailable conditions     | An unavailable notice never replaces the update; the update follows once conditions are fetched | None                              | R6     |
+| F         | `0002-F6`, reserved | Reading history            | Only the last 14 Dandy days are kept, each browsable as it was read                       | None                                     | R7     |
 
 ## Constraints
 
@@ -115,6 +117,8 @@ settings for its own behaviour; there is no settings Feature.
 | The device caches each reading until its source next updates and makes no call for it meanwhile; nothing is cached at the proxy | Owner, 2026-12-20 (OQ-22) | A fetch for a reading still current on the device; a server-side cache of readings or locations |
 | The server holds, per device, only its push token, morning time, time zone and quiet-hours start, sent by the device when one changes; no location, profile or account | Owner, 2026-12-20 (OQ-23) | Locations, profiles or accounts on the server; a wake schedule the device cannot update |
 | The morning update is sent every morning; on a day with no match and nothing high it says so | Owner, 2026-12-20 (OQ-24) | A morning with no update when conditions were fetched; silence standing for all clear |
+| Crash reports leave the device only after the user opts in, and carry no location, profile or identifier; there are no usage analytics | Owner, 2026-12-20 (OQ-25) | Telemetry on by default; usage analytics; a crash report carrying a location, a profile or an identifier |
+| Past readings are kept on the device for the last 14 Dandy days and then dropped | Owner, 2026-12-20 (OQ-26) | History kept off the device; history kept indefinitely |
 | The household comes first; a public release must stay possible | Owner, 2026-12-05 | Accounts, multi-tenancy or store work in this epic; a choice that rules out a store release |
 
 ## Boundaries
@@ -154,3 +158,5 @@ settings for its own behaviour; there is no settings Feature.
 | OQ-22 | Are source responses cached only on the device, or also at the proxy, which would hold a location for a time (OQ-14)? | A, D | Resolved 2026-12-20 by the owner: only on the device; the device keeps each reading until its source next updates and makes no call meanwhile; the proxy keeps nothing (constraint above). Rejected: a proxy cache keyed by a rounded location, which amends OQ-14 and saves little with one device; deferring to spike `0008` |
 | OQ-23 | What may the server hold to wake each device on its schedule (OQ-13)? | B, D, E | Resolved 2026-12-20 by the owner: the push token, the morning time, the time zone and the quiet-hours start, sent by the device whenever one changes; no location, profile or account (constraint above). Rejected: a token only with fixed wakes, late by up to the wake interval and throttled by iOS; holding the last location too, which overturns OQ-14 and OQ-22 |
 | OQ-24 | Is a morning update sent on a day with no match and nothing high? | B | Resolved 2026-12-20 by the owner: always sent; on such a day it says so (constraint above). Rejected: no notification on a quiet day, where silence cannot be told from a failed fetch; a user setting for it |
+| OQ-25 | May Dandy send crash reports or usage analytics off the device? | All | Resolved 2026-12-20 by the owner: crash reports only, after the user opts in, carrying no location, profile or identifier; no usage analytics; the tool is a technology decision (constraint above). Rejected: no telemetry at all, leaving crashes undiagnosed; crash reports and usage analytics on by default |
+| OQ-26 | Are past days' readings kept to look back on? | F | Resolved 2026-12-20 by the owner: kept on the device for the last 14 Dandy days, browsable by day, as Should criterion R7 and candidate F, `0002-F6` reserved (constraint above). Rejected: history out of scope; 7 days, which a reaction found late can outrun; every reading kept, which needs retention and export rules |
