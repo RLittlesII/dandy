@@ -1,21 +1,21 @@
 ---
 title: "Decision 4ATKFV: allergens keep a permanent id and are retired, never removed"
-description: "Each allergen has an id that survives every release; a shipped allergen is retired rather than removed, keeps its name and kind, and no mapping or group reaches it"
+description: "Each allergen has an id that survives every release; a shipped allergen is retired rather than removed, keeps its name and kind, may become active again under its id, and no mapping or group reaches it while retired"
 type: decision
 ---
 
 # Decision 4ATKFV: allergens keep a permanent id and are retired, never removed
 
 **Date:** 2026-12-20
-**Decided by:** repository owner, epic `0003` OQ-6 and `/spec` discovery for `QUESTION-QHMM28`
+**Decided by:** repository owner, epic `0003` OQ-6 and `/spec` discovery for `QUESTION-QHMM28`; reactivation ruled 2026-12-20 during the delta review of `4c9ee8b`
 
 ## The call
 
 1. Every allergen has an id that is never reused for another allergen. A rename changes only the display name; the kind never changes under one id, so a species that becomes a group is retired and added anew (C-4).
-2. A shipped allergen is never removed from the list; it is retired (C-1).
-3. A retired allergen keeps its display name and kind and says it is retired. No source mapping resolves to it, and it is linked to no group or species.
+2. A shipped allergen is never removed from the list; it is retired. A later release may make it active again, under the same id only (C-5).
+3. A retired allergen keeps its display name and kind and says it is retired. No source mapping resolves to it, so a source's name for it resolves to none and is shown under that source name (epic `0002` § Constraints); it is linked to no group or species.
 4. Display names stay unique across active and retired allergens (ALG-Q1C6SK, unchanged).
-5. Every allergen on the list recorded for the previous release is on the shipped list with the same id and kind.
+5. Every allergen on the list recorded for the previous release is on the shipped list with the same id and kind, and one retired there has the same display name, still retired or active again. Every name a source publishes is mapped, except a name recorded as naming a retired allergen.
 
 ## Why
 
@@ -23,18 +23,21 @@ type: decision
 2. A removed allergen would leave a watch-list entry pointing at nothing; a retired one can still be named and shown as no longer tracked (`0003-F1`).
 3. A retired allergen is no longer tracked, so no reading may resolve to it and no group may still pull it into a match.
 4. Unique names across retired allergens keep a watch list's entries telling apart by name.
-5. Checking against the previous release's list is the only way a test can catch an id that was dropped or reused.
+5. Checking against the previous release's list catches a dropped id, a kind changed under one id, and a retired id given to another allergen under another name. An active allergen's id given to another allergen of the same kind looks like a rename, and is left to review.
+6. A return under the same id restores watch lists that kept the entry, with no swap by hand (owner, 2026-12-20).
 
 ## Rejected
 
 - Dropping a retired allergen silently from watch lists: a watched allergen disappears without the user knowing.
 - A migration shipped with each release, mapping old allergens to new: every list change needs migration data and tests.
+- A source's name for a retired allergen still resolving to it: a reading of an allergen no longer tracked could still be matched.
 - Keeping a retired allergen's group links: a group reading could still match through an allergen no longer tracked.
 - Letting an active allergen reuse a retired one's display name: two watch-list entries could read the same.
+- Retirement as permanent, a return needing a new id: a watch list keeps a dead entry and the user swaps it by hand.
 
 ## Affects
 
-C-1, C-4; ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW; ALG-Q1C6SK.
+C-4, C-5; ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW, ALG-B2D5FU, ALG-OKRYNC, ALG-M1SX9X, ALG-CQR0Y8, ALG-XE4UR3, ALG-UKV1DN; ALG-Q1C6SK; ALG-TYMHUD, ALG-JBZAAS, ALG-WYNKEE and ALG-RYIQQ4 withdrawn.
 
 ## Reversal
 
