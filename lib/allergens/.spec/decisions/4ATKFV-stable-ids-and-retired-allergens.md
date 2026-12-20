@@ -13,9 +13,9 @@ type: decision
 
 1. Every allergen has an id that is never reused for another allergen. A rename changes only the display name; the kind never changes under one id, so a species that becomes a group is retired and added anew (C-4).
 2. A shipped allergen is never removed from the list; it is retired. A later release may make it active again, under the same id only (C-5).
-3. A retired allergen keeps its display name and kind and says it is retired. No source mapping resolves to it, so a source's name for it resolves to none and is shown under that source name (epic `0002` § Constraints); it is linked to no group or species.
+3. A retired allergen keeps the display name and kind it had when retired, and says it is retired. No source mapping resolves to it, so a source's name for it resolves to none and is shown under that source name (epic `0002` § Constraints); it is linked to no group or species.
 4. Display names stay unique across active and retired allergens (ALG-Q1C6SK, unchanged).
-5. Every allergen on the list recorded for the previous release is on the shipped list with the same id and kind, and one retired there has the same display name, still retired or active again. Every name a source publishes is mapped, except a name recorded as naming a retired allergen.
+5. Every allergen on the list recorded for the previous release is on the shipped list with the same id and kind, and its display name is unchanged where it is retired on either list, still retired or active again. Every name a source publishes is mapped, except a name recorded as naming a retired allergen, and the allergen that record names is retired on the shipped list.
 
 ## Why
 
@@ -23,7 +23,7 @@ type: decision
 2. A removed allergen would leave a watch-list entry pointing at nothing; a retired one can still be named and shown as no longer tracked (`0003-F1`).
 3. A retired allergen is no longer tracked, so no reading may resolve to it and no group may still pull it into a match.
 4. Unique names across retired allergens keep a watch list's entries telling apart by name.
-5. Checking against the previous release's list catches a dropped id, a kind changed under one id, and a retired id given to another allergen under another name. An active allergen's id given to another allergen of the same kind looks like a rename, and is left to review.
+5. Checking against the previous release's list catches a dropped id, a kind changed under one id, a rename made while retiring, and a retired id given to another allergen under another name. Checking each retired-name mark against the shipped list stops a stale mark keeping a reactivated allergen unmapped. An active allergen's id given to another allergen of the same kind looks like a rename, and is left to review.
 6. A return under the same id restores watch lists that kept the entry, with no swap by hand (owner, 2026-12-20).
 
 ## Rejected
@@ -37,7 +37,7 @@ type: decision
 
 ## Affects
 
-C-4, C-5; ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW, ALG-B2D5FU, ALG-OKRYNC, ALG-M1SX9X, ALG-CQR0Y8, ALG-XE4UR3, ALG-UKV1DN; ALG-Q1C6SK; ALG-TYMHUD, ALG-JBZAAS, ALG-WYNKEE and ALG-RYIQQ4 withdrawn.
+C-4, C-5; ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW, ALG-B2D5FU, ALG-OKRYNC, ALG-M1SX9X, ALG-CQR0Y8, ALG-XE4UR3, ALG-UKV1DN, ALG-QY747E, ALG-GFMLO9; ALG-Q1C6SK; ALG-TYMHUD, ALG-JBZAAS, ALG-WYNKEE and ALG-RYIQQ4 withdrawn.
 
 ## Reversal
 

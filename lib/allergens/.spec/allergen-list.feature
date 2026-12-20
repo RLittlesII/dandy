@@ -132,6 +132,13 @@ Feature: Allergen list
       When the name is resolved for that source against the mappings that ship with the app
       Then it resolves to none
 
+    @ALG-QY747E
+    Scenario: A name recorded as naming a retired allergen names one retired on the shipped list
+      Given a source Dandy uses for readings
+      And a name that source published, recorded for the app's release as naming a retired allergen
+      When the allergen the record names is looked up on the allergen list that ships with the app
+      Then it is given as retired
+
     @ALG-7MEJVW
     Scenario: No two allergens on the shipped list share an id
       Given the allergen list that ships with the app
@@ -172,3 +179,8 @@ Feature: Allergen list
     Scenario: Every allergen retired in the previous release keeps its display name
       When each allergen retired in the previous release is compared with the shipped allergen of the same id
       Then each has the same display name, whether it is still retired or active again
+
+    @ALG-GFMLO9
+    Scenario: An allergen retired on the shipped list keeps its previous display name
+      When each allergen of the previous release that is retired on the shipped list is compared with its previous entry
+      Then each has the same display name on both
