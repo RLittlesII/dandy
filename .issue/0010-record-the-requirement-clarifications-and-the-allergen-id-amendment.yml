@@ -1,7 +1,7 @@
 id: "0010"
 type: chore
 title: Record the requirement clarifications and the allergen id amendment
-status: in-review
+status: done
 value: 3
 risk: 2
 parent: null
@@ -12,7 +12,7 @@ spec: null
 claims: []
 created: "2026-12-20"
 updated: "2026-12-20"
-closed: null
+closed: "2026-12-20"
 summary: |
   Delivers one branch of specification and queue work that no Feature owns
   alone, so it has no `spec` and no claims of its own (0009 does the same).
@@ -35,6 +35,7 @@ decisions:
   - "2026-12-20, owner request: this branch follows the commit and pull request convention, one work item for the delivery and titles of the form `<work-item-type>(<work-item-number>): <summary>`, as on RLittlesII/dandy#9."
   - "2026-12-20, type chore with `spec: null` and no claims: the branch spans two epics and one Feature's amendment, and the claims it changes are delivered by items 0005 to 0007, not by this one."
   - "2026-12-20, status in-review: the specification work is approved and the regroom is complete; the item closes when the pull request merges."
+  - "2026-12-20, item 0011: closed as done. RLittlesII/dandy#10 merged on 2026-12-20 with the item still in-review; from 0011 on, the delivering pull request writes done and the closed date before it opens."
 out_of_scope:
   - "QUESTION-CTRI6X, the source names and previous-release records: spike 0008 and 0002-F1."
   - "QUESTION-LH4FFV, whether the species-and-group list survives design: answered in /design for 0003-F3."

@@ -1,7 +1,7 @@
 id: "0009"
 type: chore
 title: Route Specht through its MCP server
-status: in-review
+status: done
 value: 2
 risk: 1
 parent: null
@@ -12,7 +12,7 @@ spec: null
 claims: []
 created: "2026-12-20"
 updated: "2026-12-20"
-closed: null
+closed: "2026-12-20"
 summary: |
   `.mcp.json` registers the Specht MCP server (`dotnet specht-mcp --root .`),
   but no skill, convention or permission used it: agents knew only the
@@ -27,6 +27,7 @@ decisions:
   - "2026-12-20, mint allowed without a prompt: `mcp__specht__mint` returned an id and changed no file (ids are nanoids, not sequence numbers)."
   - "2026-12-20, read-only role agents get the Specht tools upstream, in RLittlesII/agents#19 (item 0063 there); Dandy picks them up with `skillfile install` after it merges."
   - "2026-12-20, owner review on RLittlesII/dandy#9: file a work item for the change and title the PR and commits `<work-item-type>(<work-item-number>): <summary>`."
+  - "2026-12-20, item 0011: closed as done. RLittlesII/dandy#9 merged on 2026-12-20 with the item still in-review; from 0011 on, the delivering pull request writes done and the closed date before it opens."
 out_of_scope:
   - "Role agent tool lists: sourced from RLittlesII/agents, changed there."
   - "A Codex MCP configuration: Codex stays on the CLI fallback."

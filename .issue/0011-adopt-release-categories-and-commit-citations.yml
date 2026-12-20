@@ -1,0 +1,38 @@
+id: "0011"
+type: chore
+title: Adopt release categories and commit citations
+status: done
+value: 2
+risk: 1
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: "2026-12-20"
+summary: |
+  Brings Dandy's delivery closer to how RLittlesII/specht operates, short of
+  milestones. Specht labels every pull request with one emoji release-note
+  category, read by `.github/release.yml`, and cites the delivered item in
+  every commit body (`Delivers <id>`, or `Specifies <feature path>`). Its
+  delivering pull request writes `done` and the `closed` date into the item
+  before it opens, so the mirror closes the issue on merge. Dandy had none of
+  these: items 0009 and 0010 stayed in-review after their pull requests
+  merged. The status and type labels need no setup: the mirror creates each
+  one the first time an item uses it.
+acceptance_criteria:
+  - "`.github/release.yml` groups generated release notes by the ten Specht category labels, with a catch-all last."
+  - "Each of the ten category labels exists on RLittlesII/dandy."
+  - "AGENTS.md and dandy-conventions § Delivery state the commit-body citation, one category label per pull request, and that the delivering pull request writes `done` and `closed` before it opens."
+  - "Items 0009 and 0010 are done with their closed dates."
+  - "`mcp__specht__check` ends with 0 errors."
+decisions:
+  - "2026-12-20, owner: adopt release categories and commit citations from Specht; not milestones, branch naming or issue templates."
+  - "2026-12-20, the category vocabulary is Specht's unchanged, benchmarks included: the benchmarker role is installed, and one vocabulary across both repositories is easier to apply."
+out_of_scope:
+  - "Milestones, `.issue/.goal` content and a roadmap: owner excluded."
+  - "Branch naming and GitHub issue templates: owner declined."
+  - "A release workflow or tag: Dandy has no release yet (dandy-conventions § Release)."
