@@ -146,6 +146,7 @@ Pending: owned by `test-writer`, written after agreement.
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
 | QUESTION-CTRI6X | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. | ALG-RYIQQ4                                     | Open       |
 | QUESTION-LH4FFV | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding.                                                                   | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
+| QUESTION-QHMM28 | Epic `0003` OQ-6 (owner, 2026-12-20) requires each allergen to keep a stable id across releases and a retired allergen to stay identifiable. Which claims, and what change to C-1, carry that here? Needs `spec-author` and a delta re-review. | ALG-NGAPCE, ALG-Q1C6SK, C-1; task `0005` | Open |
 
 ## 12. Sign-off
 
