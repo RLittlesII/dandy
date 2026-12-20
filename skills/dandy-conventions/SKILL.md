@@ -17,7 +17,7 @@ Until then, an agent that needs one asks the human rather than inventing it.
   `android/`, `ios/`, `pubspec.yaml`.
 - Agent tooling: `Skillfile` + `Skillfile.lock` (sourced), `.claude/commands/`,
   `.codex/agents/`, `.agents/skills/<command>/` (committed; Skillfile cannot source them).
-- This skill: `skills/dandy-conventions/SKILL.md`.
+- This skill: `skills/dandy-conventions/SKILL.md`; architecture rules: `skills/dandy-architecture/SKILL.md`.
 
 ## Coding
 
@@ -27,7 +27,7 @@ Until then, an agent that needs one asks the human rather than inventing it.
 - Build: `flutter build apk` / `flutter build ios` (once scaffolded).
 - Dependencies: no new package without a stated reason, agreed per
   [`technology-decisions`](../technology-decisions/SKILL.md).
-- Architecture (Bloc, Cqrsz, Dartz, Injectable): **Not established**.
+- Architecture and feature folder layout: [`dandy-architecture`](../dandy-architecture/SKILL.md).
 
 ## Delivery
 
@@ -49,7 +49,8 @@ Until then, an agent that needs one asks the human rather than inventing it.
 
 - Run: `flutter test`
 - Tiers: unit and widget tests under `test/`; integration tier **Not established**.
-- Scenario execution (BDD) and coverage threshold: **Not established**.
+- Scenario execution (BDD): [`dandy-architecture`](../dandy-architecture/SKILL.md) § 11.
+- Coverage threshold: **Not established**.
 
 ## Questions
 

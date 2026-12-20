@@ -40,3 +40,4 @@ github  agent  rlittlesii/agents  .claude/agents/ux.md
 
 # Companion skill (this repository)
 local  skill  dandy-conventions  skills/dandy-conventions/SKILL.md
+local  skill  dandy-architecture  skills/dandy-architecture/SKILL.md
