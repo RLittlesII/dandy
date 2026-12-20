@@ -213,15 +213,15 @@ Pending: owned by `test-writer`, written after agreement.
 
 Cut 2026-12-05 by `/groom`; regroomed 2026-12-20 after the epic `0003` OQ-6 amendment. Delivery state lives in Feature item `0004`.
 
-| Item   | Type | Title                                                 | Claims                                                                                                                                                                       | Depends on                   |
-| ------ | ---- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| `0005` | task | List of species and groups, with ids, retirement and lookups | ALG-NGAPCE, ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-LC8B2Z, ALG-H2LW69                                                                                                | —                            |
-| `0006` | task | Per-source name resolution                            | ALG-B2D5FU, ALG-OKRYNC, ALG-M1SX9X, ALG-DQFGPE, ALG-050MZB, ALG-UXTXGQ                                                                                                       | `0005`                       |
-| `0007` | task | Shipped list content, mappings and release continuity | ALG-Q1C6SK, ALG-7MEJVW, ALG-ME01GP, ALG-WELIZZ, ALG-NJU43L, ALG-CQR0Y8, ALG-XE4UR3, ALG-QY747E, ALG-ZYBBK7, ALG-MPAOWW, ALG-UKV1DN, ALG-GFMLO9                                 | `0005`, `0006`; spike `0008` |
+| Item   | Type | Title                                                        | Claims                                                                                                                                         | Depends on                   |
+| ------ | ---- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `0005` | task | List of species and groups, with ids, retirement and lookups | ALG-NGAPCE, ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-LC8B2Z, ALG-H2LW69                                                                         | —                            |
+| `0006` | task | Per-source name resolution                                   | ALG-B2D5FU, ALG-OKRYNC, ALG-M1SX9X, ALG-DQFGPE, ALG-050MZB, ALG-UXTXGQ                                                                         | `0005`                       |
+| `0007` | task | Shipped list content, mappings and release continuity        | ALG-Q1C6SK, ALG-7MEJVW, ALG-ME01GP, ALG-WELIZZ, ALG-NJU43L, ALG-CQR0Y8, ALG-XE4UR3, ALG-QY747E, ALG-ZYBBK7, ALG-MPAOWW, ALG-UKV1DN, ALG-GFMLO9 | `0005`, `0006`; spike `0008` |
 
 ## Scoring
 
-| Field | Value | Basis                                                                                                                                                                  |
-| ----- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| value | 4     | Every `0003` Feature and `0002-F1` resolve names through this list; stable ids keep every watch list valid across updates. Unchanged by the 2026-12-20 amendment       |
+| Field | Value | Basis                                                                                                                                                                    |
+| ----- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| value | 4     | Every `0003` Feature and `0002-F1` resolve names through this list; stable ids keep every watch list valid across updates. Unchanged by the 2026-12-20 amendment         |
 | risk  | 2     | Pure data shipped with the app, no network; provisional until design. The amendment's unknowns (previous-release record, source names) are scored on task `0007`, risk 4 |
