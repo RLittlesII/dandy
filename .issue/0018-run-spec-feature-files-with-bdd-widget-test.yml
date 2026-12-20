@@ -1,0 +1,31 @@
+id: "0018"
+type: spike
+title: Run .spec feature files with bdd_widget_test
+status: ready
+value: 3
+risk: 2
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  ADR-MBSLXIGL makes bdd_widget_test the runner for each Feature's scenarios,
+  but the method keeps each `.feature` at `lib/<area>/.spec/` while the runner
+  documents `test/` and writes its generated test beside the `.feature`. That
+  would put a `flutter_test` import under `lib/`, outside `flutter test`'s
+  default discovery, and whether build_runner reads a dot folder is unverified.
+  Answer ADR-MBSLXIGL Q1 and Q2 with a disposable experiment before the first
+  scenario test. Needs the Flutter app scaffolded or a throwaway project.
+acceptance_criteria:
+  - "Q1 answered with evidence: where bdd_widget_test can read a `.feature` from, whether build_runner `sources` can include `lib/**/.spec/`, and where the generated test lands and how `flutter test` runs it; or the option chosen instead (move or copy the `.feature`), routed to the owner."
+  - "Q2 answered: whether `testMethodName: test` generates a plain unit test for domain-only scenarios."
+  - "Findings recorded in ADR-MBSLXIGL's open questions, or in a superseding ADR when they change its decision."
+decisions: []
+out_of_scope:
+  - "Production scaffolding: spike code is discarded."
+  - "Writing step definitions for any Feature."

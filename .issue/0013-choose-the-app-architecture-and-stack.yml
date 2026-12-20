@@ -5,7 +5,7 @@ status: ready
 value: 5
 risk: 3
 parent: null
-children: []
+children: ["0017"]
 depends_on: []
 spikes: []
 spec: null
@@ -45,6 +45,13 @@ decisions:
     would repeat the owner's review three times over a connected set of
     choices; folding it into task 0014, which would hide a decision inside
     a chore. The server's technology is spike 0015, not here.
+  - |
+    2026-12-20, owner: carved item 0017 out of this spike. It records state
+    management and dependency injection (Bloc, Cqrsz, Dartz, Injectable, a
+    functional style), the folder layout under lib/ and the scenario runner
+    (bdd_widget_test) as ADRs. This spike keeps on-device persistence, local
+    notifications and the push client, location, crash reporting and the
+    integration test tier.
 out_of_scope:
   - "Hosting, push provider and device authentication on the server side (spike 0015, epic 0012 OQ-2, OQ-4, OQ-5)."
   - "Choosing the readings sources (spike 0008)."

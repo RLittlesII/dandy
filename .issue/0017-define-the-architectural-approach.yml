@@ -1,0 +1,45 @@
+id: "0017"
+type: chore
+title: Define the architectural approach
+status: done
+value: 4
+risk: 2
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: "2026-12-20"
+summary: |
+  EPISODES.md episode 1 lists "Define Architectural Approach" (Bloc, Cqrsz,
+  Dartz, Functional, Injectable, BDD), and dandy-conventions marks
+  architecture **Not established**. No design, test or implementation can
+  start under lib/ until where code goes, which way it depends, and which
+  packages carry it are recorded. Record the owner's technology choices as
+  repository-wide ADRs and the resulting rules as the dandy-architecture
+  skill, starting from the draft on rlittlesii/keen-albattani-0b3123 (c36244d).
+  Carved out of spike 0013: this item settles state management, dependency
+  injection, the mediator, failures, the folder layout and the scenario
+  runner; 0013 keeps persistence, notifications, push, location, crash
+  reporting and the integration tier.
+acceptance_criteria:
+  - "Each owner-chosen technology (Bloc, Cqrsz, Dartz, Functional, Injectable, BDD) has a repository-wide ADR in .spec/adr/ with the owner's dated choice and its role in the app; where the choice is a public package, its verified name, publisher and current version, and where it is not (Cqrsz, private; Functional, a style), what stands in its place."
+  - "skills/dandy-architecture/SKILL.md states the layout, dependency direction and layer rules, citing the ADRs, and names nothing that contradicts them."
+  - "dandy-conventions links the architecture skill in place of **Not established**; Skillfile lists it."
+  - "`mcp__specht__check` passes."
+decisions:
+  - "2026-12-20, owner: start from the draft in c36244d on rlittlesii/keen-albattani-0b3123 (cherry-picked) and refine it, rather than starting fresh."
+  - "2026-12-20, owner: Bloc, Cqrsz, Dartz, Functional, Injectable and BDD are firm requirements, recorded as decided; no alternative comparison, only feasibility and version checks."
+  - "2026-12-20, owner: deliverable is this work item, the architecture skill and one repository-wide ADR per choice."
+  - "2026-12-20, owner: Functional is a functional style carried by Dartz, no extra package (pub.dev `functional` does not resolve under Dart 3)."
+  - "2026-12-20, owner: bdd_widget_test is the BDD runner; spike 0018 settles where it reads `.feature` files from."
+  - "2026-12-20, owner: accepted ADR-WGIGIEVF (layout) and the Bloc ADR's 'Cubit is not used' rule."
+  - "2026-12-20, owner: Cqrsz is the owner's private `cqrsz` package, consumed as a git dependency pinned to a commit hash, as in the owner's other repositories; the owner supplies its setup later. Not on pub.dev; no public substitute."
+out_of_scope:
+  - "Persistence, local notifications, push client, location, crash reporting and the integration test tier: spike 0013 (listed open in ADR-WGIGIEVF)."
+  - "Scaffolding the Flutter app or adding pubspec.yaml entries: no app exists yet."
+  - "Feature technical designs (spec section 7): each Feature's /design owns its own."
+  - "Choosing the readings sources: item 0008."
