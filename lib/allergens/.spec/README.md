@@ -4,7 +4,7 @@ description: "Dandy's one list of allergens, species and groups, shipped with th
 type: feature
 id: "F3"
 epic: "0003"
-spec_status: in-review
+spec_status: approved
 status: ready-for-architecture
 priority: med
 value: 4
@@ -193,7 +193,7 @@ Pending: owned by `test-writer`, written after agreement.
 | 1; 2 row 2; 5 row 7                    | 🟢     | spec-reviewer | Delta review of `4c9ee8b`, 2026-12-20: approved; unchanged since                                                                   |
 | 2 rows 1, 3, 4; 4 C-2, C-3; 5 rows 1-6 | 🟢     | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                                                                |
 | 4 C-1, C-4, C-5; glossary              | 🟢     | spec-reviewer | Delta re-review of `10659b0` (baseline `4c9ee8b`), 2026-12-20: approved, with epic `0003` OQ-6 row and constraint; unchanged since |
-| 3; scenarios; decision 4ATKFV          | ⏳     | spec-reviewer | Delta re-review pending of the fixes for the `10659b0` findings; subject is the commit that carries them                           |
+| 3; scenarios; decision 4ATKFV          | 🟢     | spec-reviewer | Delta re-review of `d02dc90` (baseline `10659b0`), 2026-12-20: approved, no findings; unchanged since                              |
 
 ### History
 
