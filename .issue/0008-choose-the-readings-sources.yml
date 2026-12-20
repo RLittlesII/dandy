@@ -11,7 +11,7 @@ spikes: []
 spec: null
 claims: []
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-20"
 closed: null
 summary: |
   Choose the source or sources Dandy reads allergen and air quality
@@ -21,6 +21,8 @@ summary: |
   choosing sources is 0002-F1's scope.
 acceptance_criteria:
   - "Candidate sources are compared on allergen coverage (species, groups), air measures, US coverage and reach beyond it, terms of use, keys and cost, and rate limits."
+  - "Each candidate's update cadence and free tier are recorded; a source whose free tier cannot cover the household's checks at its cadence is ruled out (epic 0002 OQ-20)."
+  - "Each candidate says whether it publishes a daily forecast, current readings, or both (epic 0002 OQ-19)."
   - "The chosen sources are recorded with the reason and the rejected options."
   - "Each chosen source's published allergen names are captured, with where that record lives for a release (0003-F3 QUESTION-CTRI6X)."
   - "Findings that change epic 0002 or 0003-F3 are routed to their owners as open questions or spec deltas."
