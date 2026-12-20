@@ -37,6 +37,11 @@ Until then, an agent that needs one asks the human rather than inventing it.
   until work item types exist (see `AGENTS.md`).
 - Branches, merge strategy: **Not established**.
 
+## Roles
+
+- A command that convenes roles: the lead starts each role as its own agent (`.claude/agents/<role>.md`) and
+  routes between them. It never writes a role's artifact itself; when unsure, it asks.
+
 ## Testing
 
 - Run: `flutter test`

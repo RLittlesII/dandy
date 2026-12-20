@@ -9,25 +9,26 @@ depends_on: ["0005"]
 spikes: []
 spec: lib/allergens/.spec/README.md
 claims:
-  - ALG-TYMHUD
-  - ALG-JBZAAS
-  - ALG-WYNKEE
+  - ALG-B2D5FU
+  - ALG-OKRYNC
+  - ALG-M1SX9X
   - ALG-DQFGPE
   - ALG-050MZB
   - ALG-UXTXGQ
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-20"
 closed: null
 summary: |
   Resolve a source name, through that source's mapping only, on an exact,
-  case-sensitive match (C-2, decision BASYVE), to an allergen on the list or
-  to none, carrying the source name in the result. Depends on 0005: a name
-  resolves to an allergen of the list's shape, so the list must exist first.
-  0002-F1's reading work will depend on this task.
+  case-sensitive match (C-2, decision BASYVE), to an allergen on the list
+  that is not retired, or to none, carrying the source name in the result.
+  Depends on 0005: a name resolves to an allergen of the list's shape, and
+  the not-retired condition reads the flag 0005 adds. 0002-F1's reading
+  work will depend on this task.
 acceptance_criteria:
-  - "ALG-TYMHUD — source species name resolves"
-  - "ALG-JBZAAS — source group name resolves"
-  - "ALG-WYNKEE — two sources, same allergen"
+  - "ALG-B2D5FU — source species name resolves (not retired)"
+  - "ALG-OKRYNC — source group name resolves (not retired)"
+  - "ALG-M1SX9X — two sources, same allergen (not retired)"
   - "ALG-DQFGPE — unmapped name resolves to none; hazard: a tolerant match (case, white space)"
   - "ALG-050MZB — result carries the source name"
   - "ALG-UXTXGQ — no cross-source resolution"
@@ -37,7 +38,19 @@ decisions:
     2026-12-05, organizer, /groom: risk 2. Per-source mapping with exact
     match; the hazard is a lookup that leaks across sources or tolerates
     case. Value inherits from 0004.
+  - |
+    2026-12-20, organizer, /groom: brief changed. Withdrawn ALG-TYMHUD,
+    ALG-JBZAAS and ALG-WYNKEE leave this task (decision 4ATKFV: name
+    resolution spares retired allergens); their replacements ALG-B2D5FU,
+    ALG-OKRYNC and ALG-M1SX9X replace them one for one. Risk stays 2: the
+    added not-retired condition is one more check on the same lookup.
+  - |
+    2026-12-20, organizer, /groom: ALG-XE4UR3 (a recorded retired-allergen
+    name resolves to none) is behaviour of resolution but is checked
+    against the previous-release record, so it sits in 0007 and keeps this
+    task free of QUESTION-CTRI6X. Rejected: placing it here, which would
+    make 0006 wait on spike 0008 and 0002-F1's reading work with it.
 out_of_scope:
-  - "The real sources' mappings (task 0007)."
+  - "The real sources' mappings and every check against recorded names (task 0007)."
   - "Matching a resolved allergen to a watch list (0003-F2, spec § 5 row 1)."
   - "Showing an unresolved reading (0002-F3, spec § 5 row 2)."

@@ -1,0 +1,43 @@
+id: "0010"
+type: chore
+title: Record the requirement clarifications and the allergen id amendment
+status: in-review
+value: 3
+risk: 2
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  Delivers one branch of specification and queue work that no Feature owns
+  alone, so it has no `spec` and no claims of its own (0009 does the same).
+  Epic 0002 resolves OQ-13 to OQ-26, adds criterion R7 and reserves candidate
+  Feature 0002-F6, reading history. Epic 0003 resolves OQ-6 to OQ-9. Feature
+  0003-F3 is amended for QUESTION-QHMM28: decision 4ATKFV, constraints C-4 and
+  C-5, 4 claims withdrawn and 11 added, approved at 68a19fe after two blocked
+  review rounds. Items 0004 to 0008 are regroomed to the 24 Active claims.
+  Lesson AAFTZVHV and the Roles rule in dandy-conventions record that a
+  command which convenes roles runs each as its own agent.
+acceptance_criteria:
+  - "`dotnet specht` and `mcp__specht__check` end with 0 errors."
+  - "Epic 0002 has no open question numbered OQ-13 to OQ-26 and holds R7 and candidate F 0002-F6; epic 0003 has none numbered OQ-6 to OQ-9."
+  - "0003-F3 § 12 carries a current approving row for each of §§ 1-5 and its scenarios, and § 3 holds 24 Active claims."
+  - "Each of the 24 Active 0003-F3 claims appears in exactly one of the tasks 0005, 0006 and 0007, and no withdrawn claim appears in any item."
+  - "The 0003-F3 `## Tasks` table lists the same claims as items 0005 to 0007."
+  - "Lesson AAFTZVHV exists, and dandy-conventions § Roles names the rule it records."
+  - "Commits and the pull request are titled `<work-item-type>(<work-item-number>): <summary>`."
+decisions:
+  - "2026-12-20, owner request: this branch follows the commit and pull request convention, one work item for the delivery and titles of the form `<work-item-type>(<work-item-number>): <summary>`, as on RLittlesII/dandy#9."
+  - "2026-12-20, type chore with `spec: null` and no claims: the branch spans two epics and one Feature's amendment, and the claims it changes are delivered by items 0005 to 0007, not by this one."
+  - "2026-12-20, status in-review: the specification work is approved and the regroom is complete; the item closes when the pull request merges."
+out_of_scope:
+  - "QUESTION-CTRI6X, the source names and previous-release records: spike 0008 and 0002-F1."
+  - "QUESTION-LH4FFV, whether the species-and-group list survives design: answered in /design for 0003-F3."
+  - "Epic 0003 OQ-5, per-subject thresholds: deferred by the owner to future grooming or design."
+  - "The split of task 0007: held for confirmation until spike 0008 settles where the previous-release record lives (0007 decisions)."
+  - "Design, tests and implementation of any 0003-F3 claim: tasks 0005 to 0007."

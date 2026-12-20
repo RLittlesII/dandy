@@ -11,7 +11,7 @@ spikes: []
 spec: null
 claims: []
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-20"
 closed: null
 summary: |
   Choose the source or sources Dandy reads allergen and air quality
@@ -21,13 +21,21 @@ summary: |
   choosing sources is 0002-F1's scope.
 acceptance_criteria:
   - "Candidate sources are compared on allergen coverage (species, groups), air measures, US coverage and reach beyond it, terms of use, keys and cost, and rate limits."
+  - "Each candidate's update cadence and free tier are recorded; a source whose free tier cannot cover the household's checks at its cadence is ruled out (epic 0002 OQ-20)."
+  - "Each candidate says whether it publishes a daily forecast, current readings, or both (epic 0002 OQ-19)."
   - "The chosen sources are recorded with the reason and the rejected options."
-  - "Each chosen source's published allergen names are captured, with where that record lives for a release (0003-F3 QUESTION-CTRI6X)."
+  - "Each chosen source's published allergen names are captured, each name of a retired allergen marked with the allergen it names, with where that record lives for a release; and where the list shipped in each release is recorded for comparison with the next (0003-F3 QUESTION-CTRI6X)."
   - "Findings that change epic 0002 or 0003-F3 are routed to their owners as open questions or spec deltas."
 decisions:
   - |
     2026-12-05, organizer, /groom: value 4, it unblocks 0003-F3's content and
     0002-F1. Risk 3: source terms, coverage and keys are unknown.
+  - |
+    2026-12-20, organizer, /groom: brief changed. The names criterion now
+    also asks for retired-allergen name marking and the record of the list
+    shipped in each release, which 0003-F3's amended QUESTION-CTRI6X needs
+    (decision 4ATKFV). Value 4 and risk 3 unchanged: the same capture, one
+    more record to place. Task 0007 still waits on this spike.
 out_of_scope:
   - "Writing 0002-F1's specification or any retrieval code."
   - "Writing the shipped list or mappings (task 0007)."
