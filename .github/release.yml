@@ -1,0 +1,38 @@
+# GitHub generated release notes; this is not a release workflow.
+# One category label per pull request, chosen by what it delivers.
+changelog:
+  categories:
+    - title: "🚀 Features"
+      labels:
+        - "🚀 features"
+    - title: "🐛 Bug fixes"
+      labels:
+        - "🐛 bug fixes"
+    - title: "📚 Documentation"
+      labels:
+        - "📚 documentation"
+    - title: "📐 Specifications"
+      labels:
+        - "📐 specifications"
+    - title: "♻️ Refactoring"
+      labels:
+        - "♻️ refactoring"
+    - title: "🧪 Tests"
+      labels:
+        - "🧪 tests"
+    - title: "📊 Benchmarks"
+      labels:
+        - "📊 benchmarks"
+    - title: "⚙️ Build and CI"
+      labels:
+        - "⚙️ build and ci"
+    - title: "📦 Dependencies"
+      labels:
+        - "📦 dependencies"
+        - "dependencies"
+    - title: "🧹 Chore"
+      labels:
+        - "🧹 chore"
+    - title: "📋 Other changes"
+      labels:
+        - "*"
