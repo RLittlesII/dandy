@@ -32,7 +32,7 @@ Until then, an agent that needs one asks the human rather than inventing it.
 ## Delivery
 
 - Tracker: Specht local work items in `**/.issue/` (source of truth), mirrored one way to GitHub issues by
-  `.github/workflows/mirror.yml`. Mint ids with `dotnet specht mint <type>`; `dotnet specht` must pass.
+  `.github/workflows/mirror.yml`. Mint ids and run the checker through Specht (see § Specht); the check must pass.
 - Commits: `<work-item-type>(<work-item-number>): <summary>`; `doc:` with no number
   until work item types exist (see `AGENTS.md`).
 - Branches, merge strategy: **Not established**.
@@ -72,7 +72,23 @@ Until then, an agent that needs one asks the human rather than inventing it.
 - Glossary: `.spec/glossary.md`, one for the repository.
 - Ids: the forms and grammars are `ids` and `identifiers` in [`.specht/manifest.json`](../../.specht/manifest.json);
   every Feature declares `claim_prefix`. Get an id, including one used as an example, from
-  `dotnet specht mint <type> [--feature <dir>]`; never restate the forms or type an id by hand.
+  `mcp__specht__mint` (§ Specht); never restate the forms or type an id by hand.
+
+## Specht
+
+- MCP server `specht` in `.mcp.json` (`dotnet specht-mcp --root .`). Use its tools first:
+
+  | Need                        | MCP tool                                 | CLI fallback                             |
+  | --------------------------- | ---------------------------------------- | ---------------------------------------- |
+  | Check the specification tree | `mcp__specht__check` (`strict: true` for `--strict`) | `dotnet specht` |
+  | Mint an id                  | `mcp__specht__mint` (`type`, `feature`)  | `dotnet specht mint <type> [--feature <dir>]` |
+  | Explain a rule id           | `mcp__specht__explain` (`rule`)          | `dotnet specht --explain <rule>`         |
+  | Manifest in effect          | `mcp__specht__manifest`                  | `dotnet specht manifest --json`          |
+  | Rules of the pinned schema  | `mcp__specht__rules`                     | `dotnet specht rules --json`             |
+
+- Read the manifest and rules through these tools, not by parsing `.specht/manifest.json` by hand.
+- Use the CLI when the server is not available: CI, Codex (no project MCP config), or a role whose tools omit it.
+- All five tools are read-only (`mint` writes no file) and allowed in `.claude/settings.json`.
 
 ## Next work
 

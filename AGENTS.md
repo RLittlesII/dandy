@@ -20,8 +20,9 @@ See [README.md](README.md) for purpose and layout.
 - Keep changes small and focused.
 - No new dependencies without a stated reason.
 - Before calling work done: `flutter analyze` and `flutter test` pass (once the app exists).
-- Specs and records follow [Specht](.specht/manifest.json): mint ids with `dotnet specht mint <type>`,
-  never by hand; `dotnet specht` passes before calling work done.
+- Specs and records follow [Specht](.specht/manifest.json): mint ids with `mcp__specht__mint`
+  (fallback `dotnet specht mint <type>`), never by hand; `mcp__specht__check` (fallback `dotnet specht`) passes
+  before calling work done. See [`dandy-conventions` § Specht](skills/dandy-conventions/SKILL.md#specht).
 - Work items live in `**/.issue/` (local source of truth, mirrored to GitHub one way). Never edit the GitHub copy.
 
 ## Commits

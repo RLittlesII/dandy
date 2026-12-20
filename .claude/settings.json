@@ -1,4 +1,13 @@
 {
+  "permissions": {
+    "allow": [
+      "mcp__specht__check",
+      "mcp__specht__explain",
+      "mcp__specht__manifest",
+      "mcp__specht__mint",
+      "mcp__specht__rules"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
