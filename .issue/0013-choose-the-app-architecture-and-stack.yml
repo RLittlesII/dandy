@@ -1,0 +1,52 @@
+id: "0013"
+type: spike
+title: Choose the app architecture and stack
+status: ready
+value: 5
+risk: 3
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  dandy-conventions marks the architecture "Not established" and the Flutter
+  app does not exist. Every unspecified Feature of epics 0002 and 0003 needs
+  the same technology choices before its design, and the scaffold (task 0014)
+  needs them before it can name its packages. Decide them once, with the
+  owner, per technology-decisions: state management and dependency
+  injection (Bloc, Cqrsz, Dartz and Injectable are candidates named in the
+  conventions, none chosen); on-device persistence for profiles, the
+  14-day reading history and the per-source reading cache (0002 constraints,
+  OQ-22, OQ-26; 0003 OQ-2); local notifications and the push client the
+  server wakes (0002 OQ-13); location while in use (0002 OQ-15); the
+  crash-reporting tool (0002 OQ-25); the scenario-execution and integration
+  test tier. Not tied to one epic: it serves 0002, 0003 and 0012's device
+  side, so it has no parent.
+acceptance_criteria:
+  - "Each choice above is made by the owner, with the assumptions and unknowns exposed, and recorded as an ADR or decision (technology-decisions); the options rejected are recorded."
+  - "Each chosen package has a stated reason, supports iOS and Android, and is maintained; no choice rules out a store release (0002 constraint, 'a public release must stay possible')."
+  - "The crash-reporting choice sends nothing before opt-in and carries no location, profile or identifier (0002 OQ-25)."
+  - "Persistence keeps profiles and history on the device only (0003 constraint, no protected health information; 0002 OQ-26)."
+  - "The folder layout under lib/ and the test tiers are stated, and dandy-conventions 'Not established' lines that the choices settle are routed to their owner for update."
+  - "Findings that change an epic are routed to its owner as open questions."
+decisions:
+  - |
+    2026-12-20, organizer, /groom: filed from the owner's decision to
+    decompose and file prerequisites only. Value 5: no Feature of epics 0002
+    or 0003 can be designed, and task 0014 cannot start, until it lands.
+    Risk 3: the choices are the owner's and the candidates are known, but
+    push and background delivery on two platforms carry unknowns.
+    Rejected: one spike per concern (state, storage, notifications), which
+    would repeat the owner's review three times over a connected set of
+    choices; folding it into task 0014, which would hide a decision inside
+    a chore. The server's technology is spike 0015, not here.
+out_of_scope:
+  - "Hosting, push provider and device authentication on the server side (spike 0015, epic 0012 OQ-2, OQ-4, OQ-5)."
+  - "Choosing the readings sources (spike 0008)."
+  - "Scaffolding the project (task 0014) and any Feature's design."
+  - "Branch and merge strategy, release and benchmarking conventions."

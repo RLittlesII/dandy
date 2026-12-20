@@ -5,7 +5,7 @@ status: ready-for-architecture
 risk: 1
 parent: "0004"
 children: []
-depends_on: []
+depends_on: ["0014"]
 spikes: []
 spec: lib/allergens/.spec/README.md
 claims:
@@ -43,6 +43,11 @@ decisions:
     no source or record. Risk stays 1: two more fields on static data.
     Rejected: a separate task for the id and flag, which cannot finish
     apart from the shape it extends.
+  - |
+    2026-12-20, organizer, /groom: now depends on 0014 (scaffold the Flutter
+    app). It is the first Dart code of the Feature and cannot be built or
+    run under `flutter test` before the project exists. Design is not held
+    by the edge. 0006 and 0007 wait through this task. Risk stays 1.
 out_of_scope:
   - "Resolving a source name (task 0006)."
   - "What the shipped list holds, and uniqueness of its names and ids (task 0007)."

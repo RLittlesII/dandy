@@ -129,6 +129,8 @@ settings for its own behaviour; there is no settings Feature.
 | Which conditions match a profile                     | Epic `0003`   |
 | Dandy's allergen names and their mapping to each source | `0003-F3`; `0002-F1` reads it |
 | Showing matches first in the morning update: wording and order | This epic, candidate B, reading epic `0003`'s match result (OQ-6) |
+| Waking the device by push on the morning schedule, for the retry and intraday checks (OQ-13, OQ-23) | Epic `0012` |
+| The proxy that adds source keys to the device's requests (OQ-14, OQ-22) | Epic `0012` |
 
 ## Open questions
 

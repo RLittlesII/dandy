@@ -1,0 +1,52 @@
+id: "0015"
+type: spike
+title: Choose the server hosting, push provider and device authentication
+status: ready
+value: 4
+risk: 4
+parent: "0012"
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  Epic 0012 cannot be designed until its technology decisions are made, and
+  no Feature of it can be specified until its authentication question is
+  answered: OQ-2 (hosting and technology), OQ-3 (monthly cost), OQ-4 (push
+  provider for iOS and Android) and OQ-5 (how the server and proxy tell a
+  Dandy device from any caller, with no account and only the four fields
+  0002 OQ-23 allows). Compare the options, expose the unknowns, and put
+  the choices to the owner per technology-decisions. Which sources need the
+  proxy (OQ-6) waits on spike 0008 and is not decided here.
+acceptance_criteria:
+  - "Hosting options are compared on running cost against the owner's monthly limit (OQ-3, stated by the owner first), scheduled wakes in each device's own time zone, and holding nothing beyond the four registered fields (0002 OQ-23)."
+  - "Push providers are compared for iOS and Android: a wake that runs app code with the app closed, delivery limits and throttling, token handling, and cost."
+  - "Device authentication readings from OQ-5 (platform attestation, a per-install secret, no check) are compared on what each lets a caller do and what each needs the server to hold; the one needing a field 0002 OQ-23 forbids is marked as amending it."
+  - "Each choice is made by the owner and recorded with the rejected options; no choice rules out a store release or needs an account."
+  - "Findings that change epic 0012 or epic 0002 are routed to their owners as open questions or spec deltas, including OQ-8 (what may be recorded to operate) and OQ-9 (when a registration is deleted) where the options expose them."
+decisions:
+  - |
+    2026-12-20, organizer, /groom: filed from the owner's decision that the
+    server and proxy live in epic 0012 and that prerequisites are filed
+    without Feature items. Value 4: it unblocks the design of both 0012
+    Features and the device side of 0002-F2, F4 and F5. Risk 4: a push wake
+    that runs code with the app closed differs by platform, and the
+    authentication question has no settled answer. Not 5: the candidates
+    are known and bounded.
+  - |
+    2026-12-20, organizer, /groom: one spike for four questions because
+    each answer constrains the others (a provider fixes the hosting
+    options; authentication fixes what the server holds). Rejected: a
+    spike per question. Independent of 0008: OQ-6 is the only question
+    that needs it, and it is not in scope. Independent of 0013: the
+    server's technology is separate from the app's; the device-side push
+    client is 0013's, and the two must agree on the provider.
+out_of_scope:
+  - "Which sources go through the proxy (epic 0012 OQ-6, spike 0008)."
+  - "Which epic owns the device side (epic 0012 OQ-7, an owner decision)."
+  - "Writing any 0012 Feature specification, or any server code."
+  - "The app's own stack, including its push client package (spike 0013)."

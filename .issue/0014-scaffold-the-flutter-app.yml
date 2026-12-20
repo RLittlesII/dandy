@@ -1,0 +1,45 @@
+id: "0014"
+type: chore
+title: Scaffold the Flutter app
+status: ready
+value: 4
+risk: 2
+parent: null
+children: []
+depends_on: ["0013"]
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  The repository has no Flutter project: no pubspec.yaml, lib/ code, test/,
+  android/ or ios/. Nothing can be implemented, analyzed or tested until it
+  exists, which is why task 0005 (the first code of 0003-F3) waits on it.
+  Create the project at the repository root with the packages and layout
+  spike 0013 records, so `flutter analyze` and `flutter test` run. It waits
+  on 0013 because the package set, folder layout and platform minimums are
+  its decisions. Creating pubspec.yaml also ends the conventions' exception
+  that lets a Feature's specification sit in a planned lib/ folder.
+acceptance_criteria:
+  - "The project builds for iOS and Android with the app name, identifiers and minimum platform versions that spike 0013 or the owner records."
+  - "Only the packages spike 0013 chose are added, each with its stated reason."
+  - "`dart format .`, `flutter analyze` and `flutter test` pass on the empty app, with one passing placeholder test removed or replaced by the first real one."
+  - "The existing lib/allergens/ specification and issues are untouched."
+  - "dandy-conventions lines the scaffold settles (layout, build commands) are routed to their owner for update."
+decisions:
+  - |
+    2026-12-20, organizer, /groom: value 4, it gates every implementation
+    task and every test run. Risk 2: `flutter create` is routine, the
+    unknowns are the two platform builds and signing, which stay out of
+    scope. Depends on 0013 for packages and layout. Rejected: scaffolding
+    now with default packages, which makes 0013's choices a migration.
+  - |
+    2026-12-20, organizer, /groom: parent null, the chore serves epics 0002
+    and 0003 alike. Task 0005 now depends on it; 0006 and 0007 wait through
+    0005.
+out_of_scope:
+  - "Choosing packages or architecture (spike 0013)."
+  - "Any Feature's code or specification, including task 0005."
+  - "Continuous integration, store signing, release and versioning."
