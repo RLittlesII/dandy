@@ -9,6 +9,7 @@ Feature: Allergen list
       Given the allergen list holds the group "Tree pollen" with the species "Birch" and "Oak"
       And the allergen list holds the group "Catkin trees" with the species "Birch" and "Alder"
       And the allergen list holds the species "Ragweed", in no group
+      And the allergen list holds the retired species "Cedar", in no group
       And source "Alpha" names birch "Birch", tree pollen "Tree" and ragweed "Ragweed"
       And source "Beta" names birch "birch_pollen" and ragweed "ragweed_pollen"
 
@@ -17,11 +18,22 @@ Feature: Allergen list
       When the allergen list is read
       Then each allergen is given with exactly one display name
 
+    @ALG-LC8B2Z
+    Scenario: Every allergen has an id
+      When the allergen list is read
+      Then each allergen is given with its id, retired "Cedar" included
+
+    @ALG-H2LW69
+    Scenario: An allergen says whether it is retired
+      When the allergen list is read
+      Then "Cedar" is given as retired
+      And "Tree pollen", "Catkin trees", "Birch", "Oak", "Alder" and "Ragweed" are given as not retired
+
     @ALG-LQN3GJ
     Scenario: Every allergen is a species or a group
       When the allergen list is read
       Then "Tree pollen" and "Catkin trees" are given as groups
-      And "Birch", "Oak", "Alder" and "Ragweed" are given as species
+      And "Birch", "Oak", "Alder", "Ragweed" and "Cedar" are given as species
 
     @ALG-MDZIZD
     Scenario: A group gives its species
@@ -111,3 +123,38 @@ Feature: Allergen list
       And the allergen names that source published, as recorded for the app's release
       When each recorded name is resolved for that source against the mappings that ship with the app
       Then every name resolves to an allergen on the list
+
+    @ALG-7MEJVW
+    Scenario: No two allergens on the shipped list share an id
+      Given the allergen list that ships with the app
+      When its ids are compared
+      Then no id appears twice
+
+    @ALG-WELIZZ
+    Scenario: No shipped mapping lists a name against a retired allergen
+      Given the allergen list and the mappings that ship with the app
+      When each source's mapping is read entry by entry
+      Then no entry names a retired allergen
+
+    @ALG-NJU43L
+    Scenario: No retired allergen on the shipped list is linked to a group or a species
+      Given the allergen list that ships with the app
+      When the species of each group are read
+      Then no retired allergen is among them
+      And no retired group gives a species
+
+  Rule: Every allergen of the previous release survives on the shipped list
+
+    Background:
+      Given the allergen list recorded for the previous release
+      And the allergen list that ships with the app
+
+    @ALG-ZYBBK7
+    Scenario: Every allergen of the previous release keeps its id
+      When each allergen of the previous release is looked up by its id on the shipped list
+      Then every one is found, retired or not
+
+    @ALG-MPAOWW
+    Scenario: Every allergen of the previous release keeps its kind
+      When each allergen of the previous release is compared with the shipped allergen of the same id
+      Then each has the same kind, species or group

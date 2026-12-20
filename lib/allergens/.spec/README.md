@@ -4,7 +4,7 @@ description: "Dandy's one list of allergens, species and groups, shipped with th
 type: feature
 id: "F3"
 epic: "0003"
-spec_status: approved
+spec_status: in-review
 status: ready-for-architecture
 priority: med
 value: 4
@@ -20,7 +20,7 @@ depends_on: []
 blocks: []
 spikes: []
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-20"
 github_issue: null
 synced_at: null
 claim_prefix: "ALG"
@@ -32,7 +32,7 @@ claim_prefix: "ALG"
 
 <!-- last written by: spec-author, 2026-12-05 -->
 
-Each source names allergens its own way (one says `Ragweed`, another `ragweed_pollen`), so a subject's watch list and the day's readings cannot be compared without a shared vocabulary, and the cross-reference falls back to a person doing it by hand (epic `0003` R5, OQ-3). This Feature removes that failure state: Dandy ships one allergen list of species and groups, and resolves every source name, through that source's mapping, to an allergen on the list or to none.
+Each source names allergens its own way (one says `Ragweed`, another `ragweed_pollen`), so a subject's watch list and the day's readings cannot be compared without a shared vocabulary, and the cross-reference falls back to a person doing it by hand (epic `0003` R5, OQ-3). This Feature removes that failure state: Dandy ships one allergen list of species and groups, and resolves every source name, through that source's mapping, to an allergen on the list or to none. Each allergen keeps one id through every app update, and a shipped allergen is retired rather than removed, so a watch list still names its allergens after a rename or a retirement (epic `0003` OQ-6).
 
 ## 2. User Needs
 
@@ -41,7 +41,7 @@ Each source names allergens its own way (one says `Ragweed`, another `ragweed_po
 | #   | Persona                                  | Need                                                            | Pain Point Today                                    |
 | --- | ---------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | 1   | Owner of an allergic, brachycephalic dog | Pick the dog's allergens from one list, by names she recognises | Each source uses different names                    |
-| 2   | `0003-F1` Subject profiles               | A watch list built only from allergens on the list              | N/A (internal dependency; epic `0003` candidate A)  |
+| 2   | `0003-F1` Subject profiles               | A watch list built only from allergens on the list, still named after an app update | N/A (internal dependency; epic `0003` candidate A)  |
 | 3   | `0003-F2` Cross-reference                | A reading and a watch list in the same terms, groups included   | N/A (internal dependency; epic `0003` candidate B)  |
 | 4   | `0002-F1` Location-scoped conditions     | Each source name translated to an allergen on the list          | N/A (internal dependency; epic `0002` § Boundaries) |
 
@@ -66,6 +66,13 @@ Terms are the glossary's, `.spec/glossary.md`.
 | ALG-UXTXGQ | Given a name mapped for one source, this Feature resolves the same name from a source with no mapping for it to none.                          | C-2                            | Active |
 | ALG-ME01GP | Given the shipped mappings, no source's mapping lists one source name against two allergens.                                                   | epic `0003` candidate C        | Active |
 | ALG-RYIQQ4 | Given a source `0002-F1` uses and the allergen names that source published as recorded for the app's release, the shipped list maps every one. | epic `0003` R5; QUESTION-CTRI6X           | Active |
+| ALG-LC8B2Z | Given an allergen on the list, this Feature gives its id. | epic `0003` OQ-6; C-4 | Active |
+| ALG-7MEJVW | Given the shipped allergen list, no two allergens share an id. | C-4 | Active |
+| ALG-H2LW69 | Given an allergen on the list, this Feature says whether it is retired. | epic `0003` OQ-6; C-1 | Active |
+| ALG-WELIZZ | Given the shipped mappings, no source name is listed against a retired allergen. | decision 4ATKFV | Active |
+| ALG-NJU43L | Given the shipped allergen list, no retired allergen is linked to a group or a species. | decision 4ATKFV | Active |
+| ALG-ZYBBK7 | Given the allergen list recorded for the previous release, every allergen on it is on the shipped list under the same id. | C-1, C-4; QUESTION-CTRI6X | Active |
+| ALG-MPAOWW | Given the allergen list recorded for the previous release, every allergen on it has the same kind on the shipped list. | C-4; QUESTION-CTRI6X | Active |
 
 ## 4. Constraints
 
@@ -73,9 +80,10 @@ Terms are the glossary's, `.spec/glossary.md`.
 
 | ID  | Constraint                                                                                                                  | Rules Out                                                                                      |
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| C-1 | The allergen list and every mapping ship with the app and change only with an app update (decision BASYVE).                 | Downloading or refreshing the list remotely; a user adding an allergen.                        |
+| C-1 | The allergen list and every mapping ship with the app and change only with an app update, and a shipped allergen is retired, never removed (decisions BASYVE, 4ATKFV). | Downloading or refreshing the list remotely; a user adding an allergen; removing a shipped allergen from the list. |
 | C-2 | A source name resolves only through a mapping written for that source, on an exact, case-sensitive match (decision BASYVE). | Fuzzy matching; ignoring case or white space; a name mapped for one source applied to another. |
 | C-3 | The list names allergens only; it holds nothing about a subject (epic `0003` § Constraints, no health information).         | Severity, symptoms, or any subject's data on the list.                                         |
+| C-4 | An allergen's id is permanent: never reused for another allergen, kept through a rename, and never given a different kind (decision 4ATKFV). | Identifying an allergen by its display name; reusing a retired allergen's id; turning a species into a group under one id. |
 
 ## 5. Out of Scope
 
@@ -89,6 +97,7 @@ Terms are the glossary's, `.spec/glossary.md`.
 | 4   | Retrieving readings and choosing the sources                                            | `0002-F1` Location-scoped conditions                                                     |
 | 5   | Names from anywhere but a source, such as a vet's list                                  | Only sources' names are mapped; a vet's term is picked from the list by its display name |
 | 6   | Updating the list without an app update                                                 | C-1                                                                                      |
+| 7   | Showing a retired allergen on a watch list as no longer tracked | `0003-F1` Subject profiles; epic `0003` OQ-6 |
 
 ## 6. Concern Separation
 
@@ -127,6 +136,13 @@ Pending: owned by `test-writer`, written after agreement.
 | ALG-UXTXGQ | A name mapped for one source does not resolve for another   | Missing | Missing |
 | ALG-ME01GP | No source's mapping lists one name against two allergens    | Missing | Missing |
 | ALG-RYIQQ4 | Every recorded name of a source Dandy uses is mapped        | Missing | Missing |
+| ALG-LC8B2Z | Every allergen has an id | Missing | Missing |
+| ALG-7MEJVW | No two allergens on the shipped list share an id | Missing | Missing |
+| ALG-H2LW69 | An allergen says whether it is retired | Missing | Missing |
+| ALG-WELIZZ | No shipped mapping lists a name against a retired allergen | Missing | Missing |
+| ALG-NJU43L | No retired allergen on the shipped list is linked to a group or a species | Missing | Missing |
+| ALG-ZYBBK7 | Every allergen of the previous release keeps its id | Missing | Missing |
+| ALG-MPAOWW | Every allergen of the previous release keeps its kind | Missing | Missing |
 
 ## 10. Lessons / Spec Deltas
 
@@ -137,6 +153,7 @@ Pending: owned by `test-writer`, written after agreement.
 | Agreement review, 2026-12-05                 | Split one-name, unique-name and kind; split resolve-to-none and carried name; added the shipped-mapping claim; exact match in C-2; cross-Feature calls moved to the epics | ALG-NGAPCE, ALG-Q1C6SK, ALG-LQN3GJ, ALG-DQFGPE, ALG-050MZB, ALG-RYIQQ4, C-2 |
 | Agreement re-review of `cd0e708`, 2026-12-05 | Tied the shipped-mapping claim to the names recorded for a release; added at most one allergen per source name                                                            | ALG-RYIQQ4, ALG-ME01GP                                                      |
 | Delta re-review of `ea985f3`, 2026-12-05     | ALG-ME01GP checks the shipped mapping data, not resolution, so a duplicate entry cannot hide behind the first match                                                       | ALG-ME01GP                                                                  |
+| Epic `0003` OQ-6, 2026-12-20 (QUESTION-QHMM28) | Permanent allergen ids and retirement in place of removal: added claims, C-4, § 5 row 7; amended § 1, § 2 row 2, C-1 | ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW, C-1, C-4 |
 
 ## 11. Open Questions
 
@@ -144,9 +161,9 @@ Pending: owned by `test-writer`, written after agreement.
 
 | ID   | Question                                                                                                                                                                                               | Blocks                                         | Resolution |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------- |
-| QUESTION-CTRI6X | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. | ALG-RYIQQ4                                     | Open       |
+| QUESTION-CTRI6X | Which species and groups does the first list hold, which sources' names does it map, and where is each source's published name list recorded for a release? It waits on the sources `0002-F1` chooses. Amended 2026-12-20: and where the list shipped in each release is recorded, for comparison with the next. | ALG-RYIQQ4, ALG-ZYBBK7, ALG-MPAOWW | Open |
 | QUESTION-LH4FFV | Does a species-and-group list survive design (epic `0003` OQ-3 left it provisional)? A change returns here as a requirement finding.                                                                   | ALG-LQN3GJ, ALG-MDZIZD, ALG-DEZRRG, ALG-JBZAAS | Open       |
-| QUESTION-QHMM28 | Epic `0003` OQ-6 (owner, 2026-12-20) requires each allergen to keep a stable id across releases and a retired allergen to stay identifiable. Which claims, and what change to C-1, carry that here? Needs `spec-author` and a delta re-review. | ALG-NGAPCE, ALG-Q1C6SK, C-1; task `0005` | Open |
+| QUESTION-QHMM28 | Epic `0003` OQ-6 (owner, 2026-12-20) requires each allergen to keep a stable id across releases and a retired allergen to stay identifiable. Which claims, and what change to C-1, carry that here? Needs `spec-author` and a delta re-review. | ALG-NGAPCE, ALG-Q1C6SK, C-1; task `0005` | Resolved 2026-12-20 by the owner in `/spec` discovery: decision 4ATKFV; claims ALG-LC8B2Z, ALG-7MEJVW, ALG-H2LW69, ALG-WELIZZ, ALG-NJU43L, ALG-ZYBBK7, ALG-MPAOWW; C-1 amended, C-4 added |
 
 ## 12. Sign-off
 
@@ -157,6 +174,7 @@ Pending: owned by `test-writer`, written after agreement.
 | 1, 2, 4, 5 | 🟢      | spec-reviewer | Agreement review approved at `cd0e708`, 2026-12-05; unchanged since                               |
 | 3          | 🟢      | spec-reviewer | Agreement re-review approved at `d7c7261`, 2026-12-05; no findings                                |
 | Scenarios  | 🟢      | spec-reviewer | Agreement re-review approved at `d7c7261`, 2026-12-05; no findings                                |
+| 1, 2, 3, 4, 5, scenarios: amendment for epic `0003` OQ-6 | ⏳ | spec-reviewer | Delta review pending; decision 4ATKFV, glossary |
 
 ### History
 
