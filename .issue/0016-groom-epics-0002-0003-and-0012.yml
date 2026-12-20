@@ -1,0 +1,39 @@
+id: "0016"
+type: chore
+title: Groom epics 0002, 0003 and 0012
+status: done
+value: 3
+risk: 1
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: "2026-12-20"
+summary: |
+  Delivers one branch of epic and queue work that no Feature owns, like
+  0010. Epic 0012 is the discovery record for Dandy's server: the push wake
+  schedule and the source key proxy epic 0002 requires (0002 OQ-13, OQ-14,
+  OQ-22, OQ-23), with a proposed cut 0012-F1 and 0012-F2 and open questions
+  OQ-1 to OQ-9. Epic 0002 routes those concerns to it in its Boundaries.
+  Grooming of epics 0002, 0003 and 0012 files the prerequisites that block
+  their Feature specifications and implementation: spike 0013 (app
+  architecture and stack), chore 0014 (Flutter scaffold) and spike 0015
+  (server hosting, push provider, device authentication). Spike 0008 also
+  answers 0012 OQ-6, and task 0005 now waits on 0014. No Feature item is
+  cut: each unspecified Feature waits for its specification.
+acceptance_criteria:
+  - "`epics/0012-dandy-server/epic.md` exists and every constraint cites its epic 0002 source."
+  - "Items 0013, 0014 and 0015 exist with value, risk, dependencies and a recorded basis."
+  - "`dotnet specht` ends with 0 errors."
+decisions:
+  - "2026-12-20, owner: server infrastructure gets its own epic rather than a candidate Feature of 0002."
+  - "2026-12-20, owner: grooming decomposes and files prerequisites only; Feature items wait for /spec, one Feature at a time."
+  - "2026-12-20, organizer: next /spec target 0003-F1 (nothing blocks it); 0002-F1 follows spike 0008."
+out_of_scope:
+  - "Milestones and `.issue/.goal`: owner excluded."
+  - "Feature specifications and their items: /spec per Feature."
+  - "Answers to epic 0012 OQ-1 to OQ-9: owner decisions."

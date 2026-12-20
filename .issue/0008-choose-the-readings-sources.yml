@@ -18,13 +18,15 @@ summary: |
   conditions from, for the US first with no US-only lock-in (epic 0002
   § Constraints). Unblocks task 0007 (0003-F3's shipped content, spec § 11
   QUESTION-CTRI6X) and the specification of 0002-F1. Belongs to epic 0002 because
-  choosing sources is 0002-F1's scope.
+  choosing sources is 0002-F1's scope. Also answers which sources need a key,
+  and so go through the proxy, for epic 0012 OQ-6 (0012-F2).
 acceptance_criteria:
   - "Candidate sources are compared on allergen coverage (species, groups), air measures, US coverage and reach beyond it, terms of use, keys and cost, and rate limits."
   - "Each candidate's update cadence and free tier are recorded; a source whose free tier cannot cover the household's checks at its cadence is ruled out (epic 0002 OQ-20)."
   - "Each candidate says whether it publishes a daily forecast, current readings, or both (epic 0002 OQ-19)."
   - "The chosen sources are recorded with the reason and the rejected options."
   - "Each chosen source's published allergen names are captured, each name of a retired allergen marked with the allergen it names, with where that record lives for a release; and where the list shipped in each release is recorded for comparison with the next (0003-F3 QUESTION-CTRI6X)."
+  - "Each candidate says whether it needs a key, so epic 0012 OQ-6 (which sources go through the proxy) can be answered."
   - "Findings that change epic 0002 or 0003-F3 are routed to their owners as open questions or spec deltas."
 decisions:
   - |
@@ -36,6 +38,12 @@ decisions:
     shipped in each release, which 0003-F3's amended QUESTION-CTRI6X needs
     (decision 4ATKFV). Value 4 and risk 3 unchanged: the same capture, one
     more record to place. Task 0007 still waits on this spike.
+  - |
+    2026-12-20, organizer, /groom: now also serves epic 0012 OQ-6 and
+    0002-F1's specification. Added one criterion (which sources need a key).
+    Value 4 and risk 3 unchanged: the key question is read off the same
+    terms-and-keys comparison the spike already makes. It is now the
+    head blocker of 0002-F1 and 0012-F2 specifications.
 out_of_scope:
   - "Writing 0002-F1's specification or any retrieval code."
   - "Writing the shipped list or mappings (task 0007)."
