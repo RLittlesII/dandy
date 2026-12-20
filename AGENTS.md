@@ -27,13 +27,19 @@ See [README.md](README.md) for purpose and layout.
 
 ## Commits
 
-Template: `<work-item-type>(<work-item-number>): <summary>`
-
-Work item types and numbers are not defined yet. Until they are, use `doc:` with no number:
+Template: `<work-item-type>(<work-item-number>): <summary>`, the type and id from the work item the commit
+delivers. The body opens with `Delivers <id>`, or `Specifies <feature path>` when authoring a specification:
 
 ```
-doc: describe app purpose in README
+chore(0011): adopt release categories and commit citations
+
+Delivers 0011
 ```
+
+- The delivering pull request writes `status: done` and the `closed:` date into every item it finishes, before
+  it opens. Nobody closes a mirrored issue by hand or with `Closes`; the mirror closes it from the item.
+- Each pull request carries exactly one release category label, chosen by what it delivers; the vocabulary is
+  [`.github/release.yml`](.github/release.yml). Labels categorize release notes only, never delivery state.
 
 ### Prompts
 

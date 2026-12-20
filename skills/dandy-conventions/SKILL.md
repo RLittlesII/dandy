@@ -33,8 +33,11 @@ Until then, an agent that needs one asks the human rather than inventing it.
 
 - Tracker: Specht local work items in `**/.issue/` (source of truth), mirrored one way to GitHub issues by
   `.github/workflows/mirror.yml`. Mint ids and run the checker through Specht (see § Specht); the check must pass.
-- Commits: `<work-item-type>(<work-item-number>): <summary>`; `doc:` with no number
-  until work item types exist (see `AGENTS.md`).
+- Commits: `<work-item-type>(<work-item-number>): <summary>`, body opening `Delivers <id>` or
+  `Specifies <feature path>` (see `AGENTS.md` § Commits).
+- Done: the delivering pull request sets `status: done` and `closed:` on every item it finishes before it opens;
+  the mirror closes the GitHub issue on merge.
+- Release notes: one category label per pull request, vocabulary in `.github/release.yml`.
 - Branches, merge strategy: **Not established**.
 
 ## Roles
