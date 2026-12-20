@@ -14,7 +14,7 @@ kind: process
 
 The owner ran `/spec` to amend 0003-F3 for QUESTION-QHMM28. The lead session read
 `.claude/agents/spec-author.md` and then did the spec-author work itself: discovery, the amendment committed as
-`4c9ee8b` (`spec(0003-F3): keep a permanent allergen id and retire rather than remove`), and the first fixes for
+`f170838` (`chore(0010): amend 0003-F3 to keep a permanent allergen id and retire rather than remove`), and the first fixes for
 the review findings. Only spec-reviewer ran as its own agent. The owner caught it by asking whether the lead was
 acting "as" spec-author or invoking the agent, and ruled: "Your rules tell you to run the agents, not impersonate
 them."
@@ -27,7 +27,7 @@ reading without asking, though "convene" and the role agents installed at `.clau
 starting each role as its own agent. Reviewer independence held, since the reviewer did not author, but the
 author role ran without its own agent.
 
-Evidence: `4c9ee8b` is in history; which session wrote it is not, so the role routing is recorded only in the
+Evidence: `f170838` is in history; which session wrote it is not, so the role routing is recorded only in the
 owner's session of 2026-12-20, outside the repository. Ten of the twelve files in `.claude/commands/` carry the same
 two lines.
 

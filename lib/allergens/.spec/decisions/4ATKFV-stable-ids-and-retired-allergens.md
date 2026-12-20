@@ -7,7 +7,7 @@ type: decision
 # Decision 4ATKFV: allergens keep a permanent id and are retired, never removed
 
 **Date:** 2026-12-20
-**Decided by:** repository owner, epic `0003` OQ-6 and `/spec` discovery for `QUESTION-QHMM28`; reactivation ruled 2026-12-20 during the delta review of `4c9ee8b`
+**Decided by:** repository owner, epic `0003` OQ-6 and `/spec` discovery for `QUESTION-QHMM28`; reactivation ruled 2026-12-20 during the delta review of `f170838`
 
 ## The call
 
